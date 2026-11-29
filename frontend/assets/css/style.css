@@ -615,21 +615,39 @@ ul {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 6px;
+    flex-wrap: nowrap;
     padding-top: 10px;
     border-top: 1px dashed #efe7e2;
 }
 
+.home-card-price-row > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
 .home-card-price {
-    font-size: 17px;
+    font-size: 14.5px;
     font-weight: 800;
     color: #7b5144;
+    white-space: nowrap;
 }
 
 .home-card-old-price {
-    font-size: 12px;
+    font-size: 11px;
     text-decoration: line-through;
     color: #999;
-    margin-left: 6px;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.home-card-detail-link {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* --- BANNER CHỢ BÁO GIÁ TRÊN TRANG CHỦ --- */

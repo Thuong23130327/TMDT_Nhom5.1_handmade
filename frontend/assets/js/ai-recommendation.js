@@ -222,16 +222,10 @@ window.AuraCraftAI = (function () {
 
     container.innerHTML = recommendations.map(item => {
       const p = item.product;
-      const reasonsHtml = item.reasons.map(r => `
-        <span class="ai-reason-pill"><i class="fa-solid fa-check"></i> ${r}</span>
-      `).join("");
 
       return `
         <article class="ai-recommend-card" onclick="window.location.href='product-detail.html?id=${p.id}'">
           <div class="ai-card-thumb-wrap">
-            <span class="ai-cosine-badge">
-              <i class="fa-solid fa-brain"></i> AI Match: ${item.matchPercent}%
-            </span>
             <img src="${p.image || '../assets/img/products/bracelet_01.jpg'}" alt="${p.name}" onerror="this.src='https://placehold.co/300x220/f5ece8/7b5144?text=AuraCraft'">
           </div>
           <div class="ai-card-body">
@@ -240,9 +234,6 @@ window.AuraCraftAI = (function () {
               <span class="ai-card-rating">★ ${p.rating}</span>
             </div>
             <h3 class="ai-card-title">${p.name}</h3>
-            <div class="ai-card-reasons">
-              ${reasonsHtml}
-            </div>
             <div class="ai-card-price-row">
               <div>
                 <span class="ai-card-price">${formatVND(p.price)}</span>

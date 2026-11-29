@@ -97,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return colors[Math.abs(hash) % colors.length];
   }
 
-  // 2. Tạo ô Hồ sơ / Giới thiệu (ĐÃ BỎ HOÀN TOÀN [Mở portfolio])
   function createProfileCell(user) {
     const wrapper = document.createElement("div");
     wrapper.style.maxWidth = "320px";
