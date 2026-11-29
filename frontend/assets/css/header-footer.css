@@ -44,39 +44,44 @@
     background: var(--white);
     border-radius: var(--border-radius);
     overflow: hidden;
-    width: 350px;
+    width: 280px;
+    flex: 0 1 280px;
 }
 
 .search-box input {
     border: none;
-    padding: 10px 20px;
+    padding: 9px 14px;
     outline: none;
     font-family: var(--font-content);
     width: 100%;
+    min-width: 0;
 }
 
 .search-box .btn-search {
     background: var(--primary-blue);
     color: var(--white);
     border: none;
-    padding: 0 25px;
+    padding: 0 18px;
     cursor: pointer;
     font-family: var(--font-title);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    white-space: nowrap;
 }
 
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
+    flex-shrink: 0;
 }
 
 .nav-menu a {
     color: var(--white);
     font-family: var(--font-title);
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .nav-menu a:hover {
@@ -94,6 +99,10 @@
     color: var(--white) !important;
     font-size: 1.1rem;
     transition: all 0.3s ease;
+}
+
+.mobile-nav-label {
+    display: none;
 }
 
 .icon-btn:hover {
@@ -241,7 +250,7 @@
     color: #999;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1120px) {
     .header-inner {
         flex-wrap: nowrap;
         gap: 10px;
@@ -302,26 +311,38 @@
         display: block;
     }
 
-    .nav-menu a:not(.icon-btn) {
-        color: var(--text-dark);
-        font-size: 1.2rem;
+    .nav-menu a:not(.icon-btn),
+    .nav-menu .icon-btn {
+        color: var(--text-dark) !important;
+        font-size: 1.15rem;
         width: 100%;
+        height: auto;
+        border: none;
+        border-radius: 0;
         border-bottom: 1px solid var(--gray-light);
-        padding-bottom: 10px;
+        padding: 0 0 10px 0;
+        margin-top: 0;
+        justify-content: flex-start;
+        gap: 10px;
     }
 
-    .nav-menu .icon-btn {
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--gray-light);
-        color: var(--text-dark) !important;
-        margin-top: 10px;
+    .nav-menu .mobile-nav-label {
+        display: inline;
+    }
+
+    .nav-menu #nav-profile i,
+    .nav-menu #nav-logout i {
+        display: none;
     }
 
     .nav-menu .icon-btn:hover {
-        background-color: var(--primary-blue);
-        color: var(--white) !important;
-        border-color: var(--primary-blue);
+        background-color: transparent;
+        color: var(--logo-pink) !important;
+    }
+
+    .nav-menu .cart-badge {
+        position: static;
+        margin-left: auto;
     }
 
     .footer-inner {

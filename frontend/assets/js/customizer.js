@@ -16,25 +16,120 @@ document.addEventListener('DOMContentLoaded', () => {
   const product = (typeof AURA_PRODUCTS !== 'undefined') ? AURA_PRODUCTS.find(p => p.id === productId) : null;
   const type = product ? product.type : (TYPE_CONFIG[params.get('type')] ? params.get('type') : 'bracelet');
   const cfg = TYPE_CONFIG[type];
-  const shopName = product ? product.shop : 'Xưởng Mộc An';
+  let shopName = product ? product.shop : (params.get('shop') || 'Xưởng Mộc An');
 
   const backHref = 'shop-profile.html';
-  document.getElementById('czBackLink').href = backHref;
-  document.getElementById('czBackLink').textContent = `← Quay lại cửa hàng (${shopName})`;
+  const updateShopHeader = () => {
+    document.getElementById('czBackLink').href = `${backHref}?shop=${encodeURIComponent(shopName)}`;
+    document.getElementById('czBackLink').textContent = `← Quay lại cửa hàng (${shopName})`;
+    document.getElementById('czShopInfo').innerHTML =
+      `Yêu cầu Custom này sẽ gửi trực tiếp đến <strong>${shopName}</strong> — dùng bộ charm &amp; hạt riêng của thợ.`;
+    const libTitle = document.getElementById('czLibraryTitle');
+    if (libTitle) libTitle.textContent = `Thư viện vật liệu · ${shopName}`;
+  };
   document.getElementById('czCancelLink').href = backHref;
   document.getElementById('czCancelLink').textContent = `Không muốn custom nữa? Quay lại cửa hàng`;
 
   document.getElementById('czTag').textContent = `Thiết kế Custom · ${cfg.label}`;
   document.getElementById('czHeading').textContent = product ? `Custom: ${product.name}` : cfg.heading;
-  document.getElementById('czShopInfo').innerHTML =
-    `Yêu cầu Custom này sẽ gửi trực tiếp đến <strong>${shopName}</strong> — shop sẽ báo giá thực tế cho riêng bạn.`;
-  const LIBRARY_ITEMS = [
-    { name: 'Hạt chữ H', price: 10000, image: '../assets/img/products/letter_H.png' },
-    { name: 'Hạt chữ T', price: 10000, image: '../assets/img/products/letter_T.png' },
-    { name: 'Charm chuông bạc', price: 35000, image: '../assets/img/products/anket_01.jpg' },
-    { name: 'Charm cỏ 4 lá', price: 38000, image: '../assets/img/products/necklace_04.jpg' },
-    ...EXTRA_CHARMS.map(c => ({ name: c.name, price: c.price, image: c.image }))
-  ];
+  updateShopHeader();
+
+  // Kho Charm Ý (Mắt vuông)
+  const C_DAISY     = { name: 'Mắt Charm Hoa cúc', price: 35000, image: '../assets/img/custom/charm_daisy.jpg' };
+  const C_HEART     = { name: 'Mắt Charm Trái tim', price: 35000, image: '../assets/img/custom/charm_heart.jpg' };
+  const C_MOON      = { name: 'Mắt Charm Trăng sao', price: 38000, image: '../assets/img/custom/charm_moon.jpg' };
+  const C_CLOVER    = { name: 'Mắt Charm Cỏ 4 lá', price: 38000, image: '../assets/img/custom/charm_clover.jpg' };
+  const C_BUTTERFLY = { name: 'Mắt Charm Bướm xanh', price: 40000, image: '../assets/img/custom/charm_butterfly.jpg' };
+  const C_PLAIN_SLV = { name: 'Mắt trơn Bạc Ý', price: 15000, image: '', color: '#CFD5DB' };
+  const C_PLAIN_GLD = { name: 'Mắt trơn Vàng 18K', price: 22000, image: '', color: '#E5C158' };
+  const C_LETTER_H  = { name: 'Mắt chữ H', price: 25000, image: '../assets/img/products/letter_H.png' };
+  const C_LETTER_T  = { name: 'Mắt chữ T', price: 25000, image: '../assets/img/products/letter_T.png' };
+  const C_LETTER_U  = { name: 'Mắt chữ U', price: 25000, image: '../assets/img/products/letter_U.png' };
+
+  // Kho Hạt tròn (Phong thủy & Tự nhiên)
+  const B_WOOD       = { name: 'Hạt Gỗ Trầm', price: 15000, image: '../assets/img/custom/bead_wood.jpg', color: '#8B5E3C' };
+  const B_AMETHYST   = { name: 'Hạt Thạch Anh Tím', price: 28000, image: '../assets/img/custom/bead_amethyst.jpg', color: '#8E44AD' };
+  const B_PEARL      = { name: 'Hạt Ngọc Trai', price: 32000, image: '../assets/img/custom/bead_pearl.jpg', color: '#F5F5F5' };
+  const B_JADE       = { name: 'Hạt Ngọc Bích Xanh', price: 34000, image: '../assets/img/custom/bead_jade.jpg', color: '#2E8B57' };
+  const B_ROSE       = { name: 'Hạt Thạch Anh Hồng', price: 26000, image: '../assets/img/custom/bead_rosequartz.jpg', color: '#E8A5B8' };
+  const B_OBSIDIAN   = { name: 'Hạt Đá Obsidian Đen', price: 22000, image: '../assets/img/custom/bead_obsidian.jpg', color: '#1C1C1C' };
+  const B_AQUA       = { name: 'Hạt Đá Aquamarine', price: 30000, image: '../assets/img/custom/bead_aquamarine.jpg', color: '#4FB0C6' };
+  const B_AMBER      = { name: 'Hạt Hổ Phách Vàng', price: 36000, image: '../assets/img/custom/bead_amber.jpg', color: '#D4882A' };
+
+  // Bộ sưu tập riêng của từng thợ / xưởng
+  const SHOP_CATALOGS = {
+    'Xưởng Mộc An': {
+      italian: [C_CLOVER, C_DAISY, C_MOON, C_PLAIN_SLV, C_LETTER_H, C_LETTER_T],
+      beaded:  [B_WOOD, B_AMBER, B_OBSIDIAN, B_JADE, B_PEARL]
+    },
+    'Anna Nguyễn': {
+      italian: [C_DAISY, C_HEART, C_MOON, C_BUTTERFLY, C_CLOVER, C_PLAIN_SLV, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMETHYST]
+    },
+    'Shop Anna (Charm Ý S925)': {
+      italian: [C_DAISY, C_HEART, C_MOON, C_BUTTERFLY, C_CLOVER, C_PLAIN_SLV, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMETHYST]
+    },
+    'Silver Soul Studio': {
+      italian: [C_MOON, C_BUTTERFLY, C_HEART, C_PLAIN_SLV, C_LETTER_T, C_LETTER_U],
+      beaded:  [B_AMETHYST, B_AQUA, B_OBSIDIAN, B_PEARL]
+    },
+    'Ngọc Craft': {
+      italian: [C_CLOVER, C_MOON, C_PLAIN_GLD, C_LETTER_H],
+      beaded:  [B_JADE, B_AMETHYST, B_ROSE, B_AQUA, B_AMBER, B_OBSIDIAN]
+    },
+    'Handmade By My': {
+      italian: [C_DAISY, C_HEART, C_BUTTERFLY, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T],
+      beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMBER]
+    },
+    'Vũ Đức Minh': {
+      italian: [C_HEART, C_CLOVER, C_DAISY, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      beaded:  [B_WOOD, B_PEARL, B_ROSE, B_AMBER]
+    },
+    'Trần Bảo': {
+      italian: [C_MOON, C_BUTTERFLY, C_DAISY, C_PLAIN_SLV, C_LETTER_T],
+      beaded:  [B_AQUA, B_JADE, B_AMETHYST, B_PEARL]
+    },
+    'Vintage Vibes': {
+      italian: [C_MOON, C_CLOVER, C_PLAIN_GLD, C_PLAIN_SLV, C_LETTER_H],
+      beaded:  [B_OBSIDIAN, B_AMBER, B_WOOD, B_JADE]
+    },
+    'Beachy Crafts': {
+      italian: [C_BUTTERFLY, C_DAISY, C_HEART, C_PLAIN_SLV, C_LETTER_U],
+      beaded:  [B_PEARL, B_AQUA, B_ROSE, B_AMBER]
+    },
+    'Cute Phone': {
+      italian: [C_HEART, C_DAISY, C_BUTTERFLY, C_CLOVER, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      beaded:  [B_ROSE, B_PEARL, B_AQUA, B_AMETHYST]
+    }
+  };
+
+  function getShopCatalog(name) {
+    if (SHOP_CATALOGS[name]) return SHOP_CATALOGS[name];
+    const lower = String(name || '').toLowerCase();
+    const matchedKey = Object.keys(SHOP_CATALOGS).find(k =>
+      lower.includes(k.toLowerCase()) || k.toLowerCase().includes(lower)
+    );
+    if (matchedKey) return SHOP_CATALOGS[matchedKey];
+    return {
+      italian: [C_DAISY, C_HEART, C_MOON, C_CLOVER, C_BUTTERFLY, C_PLAIN_SLV, C_LETTER_H, C_LETTER_T],
+      beaded:  [B_WOOD, B_AMETHYST, B_PEARL, B_JADE, B_ROSE, B_OBSIDIAN, B_AQUA, B_AMBER]
+    };
+  }
+
+  let braceletStyle = 'italian'; // 'italian' | 'beaded'
+  let LIBRARY_ITEMS = getShopCatalog(shopName)[braceletStyle];
+
+  const styleSelect = document.getElementById('czBraceletStyle');
+  if (styleSelect) {
+    styleSelect.addEventListener('change', (e) => {
+      braceletStyle = e.target.value;
+      LIBRARY_ITEMS = getShopCatalog(shopName)[braceletStyle];
+      slots = new Array(totalSlots).fill(null);
+      renderLibrary();
+      refreshAll();
+    });
+  }
 
   const stripEl = document.getElementById('czStrip');
   const slotCounterEl = document.getElementById('czSlotCounter');
@@ -201,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderStrip() {
     stripEl.innerHTML = '';
+    stripEl.classList.toggle('cz-mode-beaded', braceletStyle === 'beaded');
     slots.forEach((piece, index) => {
       const slot = document.createElement('div');
       slot.className = 'cz-slot ' + (piece ? 'cz-slot-filled' : 'cz-slot-empty');
@@ -262,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderLibrary() {
     libraryEl.innerHTML = '';
+    libraryEl.classList.toggle('cz-mode-beaded', braceletStyle === 'beaded');
     LIBRARY_ITEMS.forEach(item => {
       const el = document.createElement('div');
       el.className = 'cz-lib-strip-item';
@@ -438,9 +535,85 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   }
 
+  async function renderBeadedCircleCanvas(ctx) {
+    const cx = previewCanvas.width / 2;
+    const cy = previewCanvas.height / 2;
+    const radius = 115;
+
+    ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+    const bgGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 200);
+    bgGrad.addColorStop(0, '#FFFFFF');
+    bgGrad.addColorStop(1, '#F3ECE2');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+    // Dây cước vòng
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#B89F8D';
+    ctx.lineWidth = 5;
+    ctx.shadowColor = 'rgba(90, 62, 43, 0.25)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 5;
+    ctx.stroke();
+    ctx.restore();
+
+    const beadSize = Math.min(36, Math.floor((2 * Math.PI * radius) / totalSlots) - 2);
+    for (let i = 0; i < totalSlots; i++) {
+      const angle = (i / totalSlots) * Math.PI * 2 - Math.PI / 2;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      const item = slots[i];
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetX = 1;
+      ctx.shadowOffsetY = 3;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, beadSize / 2, 0, Math.PI * 2);
+      ctx.fillStyle = item ? (item.color || '#D7CCC8') : '#EFEBE9';
+      ctx.fill();
+
+      if (item && item.image) {
+        const img = await loadPreviewImage(item.image);
+        if (img) {
+          ctx.save();
+          ctx.clip();
+          ctx.drawImage(img, -beadSize / 2, -beadSize / 2, beadSize, beadSize);
+          ctx.restore();
+        }
+      }
+
+      ctx.strokeStyle = item ? 'rgba(255,255,255,0.65)' : '#BCAAA4';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   async function renderPreviewCanvas() {
     if (!previewCanvas) return;
     const ctx = previewCanvas.getContext('2d');
+    const metalWrap = document.getElementById('czMetalToggleWrap');
+
+    if (braceletStyle === 'beaded') {
+      if (metalWrap) metalWrap.style.display = 'none';
+      previewCanvas.height = 310;
+      await renderBeadedCircleCanvas(ctx);
+      const total = slots.reduce((sum, p) => sum + (p ? p.price : 0), 0);
+      if (previewSummary) {
+        previewSummary.textContent = `Vòng tay hạt (${totalSlots} hạt) · ${formatVND(total)}`;
+      }
+      return;
+    }
+
+    if (metalWrap) metalWrap.style.display = 'flex';
+    previewCanvas.height = 220;
+
     const cols = Math.ceil(totalSlots / 2);
     const linkW = Math.min(48, Math.floor((previewCanvas.width - 40) / cols));
     const linkH = 44;
