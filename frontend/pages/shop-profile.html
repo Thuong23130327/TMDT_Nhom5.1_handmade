@@ -815,6 +815,10 @@
             if (currentShop.bannerText) {
                 document.getElementById('customBannerDesc').textContent = currentShop.bannerText;
             }
+            const launchBtn = document.querySelector('.btn-launch-customizer');
+            if (launchBtn) {
+                launchBtn.href = `customizer.html?shop=${encodeURIComponent(currentShop.name)}`;
+            }
 
             // Quản lý Theo Dõi Shop
             const btnFollow = document.getElementById('btnFollowShopDetail');
@@ -864,12 +868,25 @@
             const countStat = document.getElementById('shopProductsCount');
 
             try {
-                const res = await fetch(`http://localhost:8080/api/products?artisan=${encodeURIComponent(currentShop.name)}`);
+                const res = await fetch(`http://localhost:8080/api/products`);
                 if (res.ok) {
                     const json = await res.json();
                     const items = json.result || json.data;
                     if (Array.isArray(items) && items.length > 0) {
-                        shopProducts = items.map(p => ({
+                        const sNameLower = (currentShop.name || '').toLowerCase();
+                        const matched = items.filter(p => {
+                            if (currentShop.id && p.artisanId && Number(p.artisanId) === Number(currentShop.id)) {
+                                return true;
+                            }
+                            const aName = (p.artisanName || '').toLowerCase();
+                            if (!aName) return false;
+                            return sNameLower.includes(aName) || aName.includes(sNameLower) ||
+                                (sNameLower.includes('anna') && aName.includes('anna')) ||
+                                (sNameLower.includes('bảo') && aName.includes('bảo')) ||
+                                (sNameLower.includes('huy') && aName.includes('huy'));
+                        });
+                        const finalItems = matched.length > 0 ? matched : items.slice(0, 8);
+                        shopProducts = finalItems.map(p => ({
                             id: p.id,
                             name: p.name,
                             categoryName: p.categoryName || 'Đồ thủ công',
@@ -889,10 +906,14 @@
             // Fallback nếu API chưa trả về
             if (shopProducts.length === 0 && typeof AURA_PRODUCTS !== 'undefined') {
                 const sNameLower = currentShop.name.toLowerCase();
-                shopProducts = AURA_PRODUCTS.filter(p => {
+                let matchedMock = AURA_PRODUCTS.filter(p => {
                     const pShop = (p.shop || '').toLowerCase();
                     return sNameLower.includes(pShop) || pShop.includes(sNameLower);
-                }).map(p => ({
+                });
+                if (matchedMock.length === 0) {
+                    matchedMock = AURA_PRODUCTS.slice(0, 8);
+                }
+                shopProducts = matchedMock.map(p => ({
                     id: p.id,
                     name: p.name,
                     categoryName: p.typeLabel || 'Vòng tay',

@@ -191,6 +191,115 @@
     box-shadow: var(--shadow);
 }
 
+.cart-item-content {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0e8e3;
+}
+
+.cart-item-content:last-child {
+    border-bottom: none;
+}
+
+.cart-item-title {
+    font-size: 1.12rem;
+    color: var(--primary-brown);
+    margin-bottom: 4px;
+    font-family: var(--font-title);
+}
+
+.cart-item-variant {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.cart-item-price-mobile {
+    display: none;
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.cart-item-middle {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.unit-price {
+    color: #555;
+    font-weight: 600;
+    min-width: 95px;
+    text-align: right;
+}
+
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d9d0c7;
+    border-radius: 8px;
+    background: #faf8f6;
+    overflow: hidden;
+}
+
+.quantity-control .qty-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+}
+
+.quantity-control .qty-input {
+    width: 44px;
+    height: 32px;
+    border: none;
+    border-left: 1px solid #e6ddd3;
+    border-right: 1px solid #e6ddd3;
+    background: #fff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.quantity-control .qty-input::-webkit-outer-spin-button,
+.quantity-control .qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.subtotal-price {
+    font-weight: 700;
+    color: var(--primary-brown);
+    font-size: 1.05rem;
+    min-width: 105px;
+    text-align: right;
+}
+
+.cart-item-right {
+    min-width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #e53935;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.remove-btn:hover {
+    opacity: 0.75;
+}
+
 .cart-summary .total-price {
     color: var(--primary-blue);
     font-size: 1.8rem;

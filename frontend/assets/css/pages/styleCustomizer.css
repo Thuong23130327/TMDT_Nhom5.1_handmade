@@ -127,7 +127,14 @@
   font-size:.7rem;
   color:var(--color-text-muted);
 }
-.cz-slot.cz-slot-filled{border-style:solid;cursor:grab;}
+.cz-slot.cz-slot-filled{border-style:solid;border-color:rgba(67,47,46,.15);border-width:1px;cursor:grab;}
+.cz-mode-beaded .cz-slot,
+.cz-mode-beaded .cz-lib-strip-photo{
+  border-radius:50%;
+}
+.cz-mode-beaded .cz-slot.cz-slot-filled{
+  border-color:transparent;
+}
 .cz-slot.cz-slot-filled:active{cursor:grabbing;}
 .cz-slot.cz-slot-empty{border-style:dashed;cursor:default;}
 .cz-slot.cz-slot-dragover{border-color:var(--color-primary);transform:scale(1.08);}
@@ -225,19 +232,22 @@
 /* Customizer Tools (Size & Autofill) */
 .cz-tools {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
 .cz-tools .card {
-  padding: 16px 20px;
+  padding: 16px 18px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: 0 4px 12px rgba(67,47,46,.04);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
 }
-.cz-size-selector { flex: 1; min-width: 200px; }
-.cz-text-autofill { flex: 2; min-width: 320px; }
+.cz-size-selector { flex: 1 1 200px; }
+.cz-text-autofill { flex: 2 1 320px; }
 .cz-tools label {
   font-family: var(--font-display);
   font-weight: 600;
@@ -248,29 +258,35 @@
 }
 .cz-text-inputs {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
 }
 .cz-tools .form-control {
-  padding: 10px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--color-text);
   background-color: #fafafa;
   transition: all 0.2s ease;
   outline: none;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.cz-size-selector .form-control {
+  width: 100%;
 }
 .cz-tools .form-control:focus {
   border-color: var(--color-primary);
   background-color: var(--color-white);
   box-shadow: 0 0 0 3px rgba(66, 91, 154, 0.1);
 }
-.cz-uppercase { text-transform: uppercase; flex: 1; }
-.cz-font-select { width: 150px; }
+.cz-uppercase { text-transform: uppercase; flex: 1 1 150px; min-width: 140px; }
+.cz-font-select { flex: 0 1 150px; min-width: 120px; }
 .cz-tools .btn {
-  padding: 10px 24px;
+  padding: 10px 20px;
   white-space: nowrap;
   font-weight: 600;
 }
