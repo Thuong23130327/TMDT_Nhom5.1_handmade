@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const res = await fetch("http://localhost:8080/api/v1/admin/analytics/summary");
       if (res.ok) {
         const json = await res.json();
-        if (json.code === 1000 && json.result) {
+        if ((json.code === 200 || json.code === 201 || json.code === 1000 || json.success) && json.result) {
           const s = json.result;
           const gmvEl = document.getElementById("statTotalGmv");
           const feeEl = document.getElementById("statTotalFee");
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const res = await fetch(url);
       if (res.ok) {
         const json = await res.json();
-        if (json.code === 1000 && json.result) {
+        if ((json.code === 200 || json.code === 201 || json.code === 1000 || json.success) && json.result) {
           chartData = json.result;
         }
       }
@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const res = await fetch("http://localhost:8080/api/v1/admin/analytics/category-chart");
       if (res.ok) {
         const json = await res.json();
-        if (json.code === 1000 && json.result) {
+        if ((json.code === 200 || json.code === 201 || json.code === 1000 || json.success) && json.result) {
           pieData = json.result;
         }
       }

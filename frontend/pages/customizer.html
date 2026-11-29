@@ -78,6 +78,9 @@
           </div>
         </div>
         <div class="cz-price-actions">
+          <button type="button" class="btn btn-outline" id="czPreviewCanvasBtn" style="border-color: #425B9A; color: #425B9A;">
+            <i class="fa-regular fa-eye"></i> Xem cả vòng thực tế
+          </button>
           <button type="button" class="btn btn-outline cz-save-btn" id="czSaveDesignBtn">Lưu thiết kế</button>
           <button type="button" class="btn btn-primary cz-request-btn" id="czSendShopBtn">Thanh toán ngay</button>
           <a href="product-detail.html" class="cz-cancel-link" id="czCancelLink">Không muốn custom nữa? Quay lại sản phẩm</a>
@@ -95,6 +98,30 @@
     <h3>Đã gửi yêu cầu Custom!</h3>
     <p>Thiết kế của bạn đã được gửi trực tiếp tới <strong id="czSendShopName">shop</strong>. Shop sẽ xem thiết kế và gửi báo giá thực tế cho bạn.</p>
     <button class="btn btn-primary" id="czSendModalClose">Quay lại sản phẩm</button>
+  </div>
+</div>
+
+<!-- Modal Xem cả vòng thực tế (Canvas 2D chuẩn Italian Charm) -->
+<div class="cz-modal-overlay" id="czPreviewModalOverlay">
+  <div class="cz-modal card" style="max-width: 620px; width: 92%; text-align: center;">
+    <h3 style="margin-bottom: 4px;">Vòng của bạn</h3>
+    <p id="czPreviewSummary" style="color: #666; margin-bottom: 14px; font-size: 0.95rem;"></p>
+
+    <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;">
+      <button type="button" class="btn btn-outline" id="czMetalSilverBtn" style="padding: 6px 14px; font-size: 0.85rem; border-color: #333; background: #eceff1; color: #222;">Dây Bạc Inox</button>
+      <button type="button" class="btn btn-outline" id="czMetalGoldBtn" style="padding: 6px 14px; font-size: 0.85rem; background: #fff8dc; color: #6e520c;">Dây Vàng Gold</button>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #ece6de; border-radius: 8px; padding: 12px; margin-bottom: 16px; overflow-x: auto;">
+      <canvas id="czPreviewCanvas" width="540" height="220" style="max-width: 100%; height: auto;"></canvas>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button type="button" class="btn btn-outline" id="czDownloadCanvasBtn" style="flex: 1;">
+        <i class="fa-solid fa-download"></i> Tải ảnh (.PNG)
+      </button>
+      <button type="button" class="btn btn-primary" id="czPreviewModalClose" style="flex: 1;">Quay lại chỉnh sửa</button>
+    </div>
   </div>
 </div>
 
