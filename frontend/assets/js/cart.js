@@ -124,6 +124,11 @@ function renderCart(cart, container, summaryEl) {
   container.innerHTML = html;
 
   if (summaryEl) {
+    const computedSubtotal = cart.items.reduce(
+      (sum, item) => sum + Number(item.subtotal ?? (Number(item.unitPrice || 0) * Number(item.quantity || 0))),
+      0
+    );
+    const subtotal = Number(cart.totalAmount ?? cart.totalPrice ?? computedSubtotal) || computedSubtotal;
     const computedSubtotal = cart.items.reduce((sum, i) => sum + Number(i.subtotal || (i.unitPrice * i.quantity) || 0), 0);
     const subtotal = Number(cart.total ?? cart.totalAmount ?? computedSubtotal);
     const total = subtotal + SHIPPING_FEE;
