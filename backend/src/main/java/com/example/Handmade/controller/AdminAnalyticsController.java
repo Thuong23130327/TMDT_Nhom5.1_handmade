@@ -1,5 +1,6 @@
 package com.example.Handmade.controller;
 
+import com.example.Handmade.dto.AnalyticsDtos.AnalyticsSummaryResponse;
 import com.example.Handmade.dto.AnalyticsDtos.CategoryChartResponse;
 import com.example.Handmade.dto.AnalyticsDtos.RevenueChartResponse;
 import com.example.Handmade.dto.ApiResponse;
@@ -33,5 +34,12 @@ public class AdminAnalyticsController {
     @GetMapping("/category-chart")
     public ApiResponse<CategoryChartResponse> getCategoryPieChart() {
         return ApiResponse.ok(analyticsService.getCategoryPieChart());
+    }
+
+    // 3. API TỔNG QUAN KPI TÀI CHÍNH
+    // URL: GET /api/v1/admin/analytics/summary
+    @GetMapping("/summary")
+    public ApiResponse<AnalyticsSummaryResponse> getSummary() {
+        return ApiResponse.ok(analyticsService.getSummary());
     }
 }

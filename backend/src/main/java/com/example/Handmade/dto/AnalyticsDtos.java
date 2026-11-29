@@ -20,6 +20,7 @@ public class AnalyticsDtos {
         private String startDate;
         private String endDate;
     }
+
     @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
     public static class CategoryChartResponse {
         private List<String> labels;
@@ -28,7 +29,12 @@ public class AnalyticsDtos {
         private BigDecimal totalAmount;
     }
 
-
-
-
+    @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+    public static class AnalyticsSummaryResponse {
+        private BigDecimal totalGmv;
+        private BigDecimal totalFee;
+        private BigDecimal paidToArtisans;
+        private Long totalOrders;
+        private Long completedOrders;
+    }
 }
