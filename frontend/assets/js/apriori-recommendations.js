@@ -129,7 +129,7 @@
         </div>
         <div class="apriori-modal-body" id="apriori-modal-body">
           <p style="text-align:center;padding:32px;color:#888;">
-            <i class="fa-solid fa-spinner fa-spin"></i> Đang tải gợi ý từ Apriori...
+            <i class="fa-solid fa-spinner fa-spin"></i> Đang tải gợi ý sản phẩm mua kèm...
           </p>
         </div>
       </div>
@@ -177,6 +177,13 @@
       track.appendChild(currentCard);
 
       items.forEach((p) => {
+        let explanationText = (p.explanation || "").replace(/\s*\(Lift[^)]*\)/gi, "").trim();
+        if (explanationText && productName) {
+          const m = explanationText.match(/^(\d+% khách hàng mua )'([^']+)'( đã mua kèm .+)$/);
+          if (m && m[2].trim().toLowerCase() !== productName.trim().toLowerCase()) {
+            explanationText = `${m[1]}'${productName}'${m[3]}`;
+          }
+        }
         const card = document.createElement("div");
         card.className = "apriori-card";
         card.innerHTML = `
@@ -185,7 +192,7 @@
           <div class="apriori-card-body">
             <div class="apriori-card-name">${p.name || ""}</div>
             <div class="apriori-card-price">${formatPrice(p.price)}</div>
-            ${p.explanation ? `<div class="apriori-card-meta">${p.explanation}</div>` : ""}
+            ${explanationText ? `<div class="apriori-card-meta">${explanationText}</div>` : ""}
             <div class="apriori-card-actions">
               <button type="button" class="apriori-btn-add" data-id="${p.id}">
                 <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ

@@ -87,7 +87,7 @@
 .pd-rating{color:var(--pd-gold);font-size:.9rem;margin-bottom:14px;}
 .pd-rating span{color:var(--color-text-muted);margin-left:6px;}
 .pd-price{font-family:var(--font-display);font-size:1.9rem;color:var(--color-primary);font-weight:700;margin-bottom:14px;}
-.pd-price-old{font-family:var(--font-body);font-size:1rem;color:var(--color-text-muted);text-decoration:line-through;font-weight:400;margin-left:10px;}
+.pd-price-old{font-family:var(--font-content);font-size:1rem;color:var(--color-text-muted);text-decoration:line-through;font-weight:400;margin-left:10px;}
 
 .pd-shop-section{margin-bottom:48px;}
 .pd-shop-section h3{margin-bottom:14px;font-size:1.1rem;}
@@ -489,29 +489,42 @@
 .ai-card-price-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: nowrap;
   margin-top: auto;
   padding-top: 8px;
   border-top: 1px dashed #eee3dc;
 }
 
+.ai-card-price-row > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
 .ai-card-price {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
   color: #7b5144;
+  white-space: nowrap;
 }
 
 .ai-card-old-price {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: #a89f9d;
   text-decoration: line-through;
   margin-left: 4px;
+  white-space: nowrap;
 }
 
 .ai-btn-view {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #6c35de;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* MODAL GIẢI THÍCH COSINE SIMILARITY */
@@ -619,7 +632,7 @@
 }
 
 .ai-formula-math {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--font-content);
   font-size: 1.15rem;
   text-align: center;
   color: #2b1f1d;

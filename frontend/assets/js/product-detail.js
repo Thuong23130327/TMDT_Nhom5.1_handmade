@@ -138,11 +138,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    // Mô tả
+    // Mô tả (đồng bộ với trạng thái cho phép Custom)
+    let displayDesc = p.desc || '';
+    if (!p.isCustomizable && /custom|tùy biến/i.test(displayDesc)) {
+      displayDesc = displayDesc
+        .replace(/,?\s*có thể custom[^.]*\.?/gi, '.')
+        .replace(/\s*\.\s*$/, '.');
+    }
     const descEl = document.getElementById('pdDesc');
     const descLongEl = document.getElementById('pdDescLong');
-    if (descEl) descEl.textContent = p.desc;
-    if (descLongEl) descLongEl.textContent = p.desc;
+    if (descEl) descEl.textContent = displayDesc;
+    if (descLongEl) descLongEl.textContent = displayDesc;
 
     // Gallery & Thumbnails
     const galleryMain = document.getElementById('pdGalleryMain');
@@ -151,12 +157,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (galleryMain && thumbsEl) {
       const photos = (p.images && p.images.length > 0) ? p.images : [p.image];
       
-      // Đảm bảo có ít nhất 3 ảnh góc chụp minh họa
-      const displayPhotos = photos.length >= 3 ? photos : [
-        photos[0],
-        photos[1] || '../assets/img/products/bracelet_01.jpg',
-        photos[2] || '../assets/img/products/bracelet_02.jpg'
-      ];
+      const displayPhotos = photos.length > 0 ? photos : ['../assets/img/products/bracelet_01.jpg'];
 
       function setMainPhoto(rawUrl) {
         const fullUrl = normalizeImgPath(rawUrl);
@@ -218,10 +219,32 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    // Màu sắc
+    // Màu sắc (chỉ hiển thị đúng số màu thực tế của sản phẩm)
+    const colorHexMap = (name) => {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('đỏ')) return '#C0392B';
+      if (n.includes('hồng')) return '#E8A5B8';
+      if (n.includes('xanh')) return '#7FB3D5';
+      if (n.includes('vàng')) return '#D4AF37';
+      if (n.includes('bạc')) return '#CFD5DB';
+      if (n.includes('trắng') || n.includes('kem')) return '#F3EFE6';
+      if (n.includes('đồng')) return '#9C6B3F';
+      if (n.includes('nâu')) return '#A67B5B';
+      if (n.includes('đen')) return '#2C2C2C';
+      return '#C9A24B';
+    };
+    const colorListEl = document.getElementById('pdColorList');
     const colorSelectedEl = document.getElementById('pdColorSelected');
-    if (colorSelectedEl && p.color) {
-      colorSelectedEl.textContent = `Đã chọn: ${p.color}`;
+    const rawColors = (p.color || 'Mặc định').split(/[,/]/).map(s => s.trim()).filter(Boolean);
+    const colors = rawColors.length > 0 ? rawColors : ['Mặc định'];
+
+    if (colorListEl) {
+      colorListEl.innerHTML = colors.map((c, idx) => `
+        <button type="button" class="pd-color-swatch ${idx === 0 ? 'is-active' : ''}" data-color="${c}" aria-label="${c}" title="${c}" style="background:${colorHexMap(c)};${c.toLowerCase().includes('trắng') || c.toLowerCase().includes('kem') ? 'border:1px solid #d5cfc8;' : ''}"></button>
+      `).join('');
+    }
+    if (colorSelectedEl) {
+      colorSelectedEl.textContent = `Đã chọn: ${colors[0]}`;
     }
 
     const colorSwatches = document.querySelectorAll('#pdColorList .pd-color-swatch');
@@ -235,14 +258,75 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
-    // Kích cỡ
-    const sizeButtons = document.querySelectorAll('#pdSizeList .pd-size-btn');
-    sizeButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        sizeButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+    // Kích cỡ & Giá theo kích cỡ phù hợp từng loại sản phẩm
+    function getSizesForProduct(prod) {
+      const text = `${prod.name || ''} ${prod.categoryName || ''} ${prod.type || ''}`.toLowerCase();
+      if (text.includes('dây đeo') || text.includes('strap') || text.includes('kẹp tóc') || text.includes('móc khóa')) {
+        return [{ label: 'Freesize (Tiêu chuẩn)', delta: 0 }];
+      }
+      if (text.includes('gấu bông') || text.includes('thú bông')) {
+        if (text.includes('mini')) {
+          return [
+            { label: 'Mini (12cm)', delta: 0 },
+            { label: 'Vừa (18cm)', delta: 35000 }
+          ];
+        }
+        return [
+          { label: 'Nhỏ (15cm)', delta: 0 },
+          { label: 'Vừa (22cm)', delta: 40000 },
+          { label: 'Lớn (30cm)', delta: 80000 }
+        ];
+      }
+      if (text.includes('bó hoa') || text.includes('hoa len')) {
+        return [
+          { label: 'Bó nhỏ (1 bông)', delta: 0 },
+          { label: 'Bó vừa (3 bông)', delta: 70000 },
+          { label: 'Bó lớn (5 bông)', delta: 130000 }
+        ];
+      }
+      if (text.includes('dây chuyền') || text.includes('necklace')) {
+        return [
+          { label: '40cm (Ôm cổ)', delta: 0 },
+          { label: '45cm (Tiêu chuẩn)', delta: 15000 },
+          { label: '50cm (Dài)', delta: 30000 }
+        ];
+      }
+      return [
+        { label: '14cm (Nhỏ)', delta: 0 },
+        { label: '16cm (Vừa)', delta: 10000 },
+        { label: '18cm (Lớn)', delta: 20000 }
+      ];
+    }
+
+    const sizeListEl = document.getElementById('pdSizeList');
+    const sizeOptions = getSizesForProduct(p);
+    let selectedSize = sizeOptions[0];
+
+    function updateDisplayedPrice(delta) {
+      if (!priceEl) return;
+      const newPrice = Number(p.price || 0) + delta;
+      if (p.oldPrice && p.oldPrice > p.price) {
+        const newOldPrice = Number(p.oldPrice) + delta;
+        priceEl.innerHTML = `${formatVND(newPrice)} <span class="pd-price-old">${formatVND(newOldPrice)}</span>`;
+      } else {
+        priceEl.textContent = formatVND(newPrice);
+      }
+    }
+
+    if (sizeListEl) {
+      sizeListEl.innerHTML = sizeOptions.map((opt, idx) => `
+        <button type="button" class="pd-size-btn ${idx === 0 ? 'is-active' : ''}" data-idx="${idx}">${opt.label}</button>
+      `).join('');
+      const sizeButtons = sizeListEl.querySelectorAll('.pd-size-btn');
+      sizeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sizeButtons.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          selectedSize = sizeOptions[parseInt(btn.dataset.idx, 10)] || sizeOptions[0];
+          updateDisplayedPrice(selectedSize.delta);
+        });
       });
-    });
+    }
 
     // Nút Customizer 2D (Chỉ hiện khi sản phẩm hỗ trợ tùy biến)
     const customCtaEl = document.getElementById('pdCustomCta');
@@ -286,13 +370,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
     }
 
+    function buildSelectedVariantNotes() {
+      const activeColor = document.querySelector('#pdColorList .pd-color-swatch.is-active')?.dataset.color || colors[0];
+      return `Màu: ${activeColor} | Size: ${selectedSize.label}`;
+    }
+
     // Nút Thêm vào giỏ hàng
     const addBtn = document.getElementById('pdAddToCartBtn');
     if (addBtn) {
       addBtn.onclick = async () => {
         const quantity = parseInt(qtyInput?.value || '1', 10);
         if (window.AuraCraftCart && typeof window.AuraCraftCart.addProduct === 'function') {
-          await window.AuraCraftCart.addProduct(p.id, quantity);
+          await window.AuraCraftCart.addProduct(p.id, quantity, buildSelectedVariantNotes());
         } else {
           showNotification(`Đã thêm ${quantity} x "${p.name}" vào giỏ hàng!`);
         }
@@ -305,7 +394,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       buyBtn.onclick = async () => {
         const quantity = parseInt(qtyInput?.value || '1', 10);
         if (window.AuraCraftCart && typeof window.AuraCraftCart.addProduct === 'function') {
-          const ok = await window.AuraCraftCart.addProduct(p.id, quantity);
+          const ok = await window.AuraCraftCart.addProduct(p.id, quantity, buildSelectedVariantNotes());
           if (ok) window.location.href = 'cart.html';
         } else {
           window.location.href = 'cart.html';
@@ -349,7 +438,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         originalTotal: origTotal,
         comboPrice: comboPrice,
         savings: origTotal - comboPrice,
-        reason: "Luật kết hợp Apriori: Độ tin cậy (Confidence) 80%, Độ nâng (Lift) 1.82 lần từ lịch sử giao dịch."
+        reason: "Nhiều khách hàng thường chọn mua kèm hai sản phẩm này để tiết kiệm 10%."
       });
     }
   }
@@ -391,7 +480,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (comboPriceEl) comboPriceEl.textContent = formatVND(data.comboPrice);
     if (oldPriceEl) oldPriceEl.textContent = formatVND(data.originalTotal);
     if (saveBadgeEl) saveBadgeEl.textContent = `Tiết kiệm ${formatVND(data.savings)}`;
-    if (explainEl && data.reason) explainEl.textContent = data.reason;
+    if (explainEl) {
+      const rawReason = data.reason || "";
+      if (/apriori|confidence|lift/i.test(rawReason)) {
+        explainEl.textContent = `Nhiều khách hàng mua "${currentProduct.name}" thường chọn mua kèm "${combo.name}".`;
+      } else if (rawReason) {
+        explainEl.textContent = rawReason;
+      }
+    }
 
     if (btnAdd) {
       btnAdd.onclick = async () => {

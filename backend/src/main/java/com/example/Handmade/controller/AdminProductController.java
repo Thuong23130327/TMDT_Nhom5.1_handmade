@@ -15,10 +15,6 @@ public class AdminProductController {
 
     private final AdminProductService adminProductService;
 
-    // ==========================================
-    // 1. API LẤY DANH SÁCH SẢN PHẨM (KÈM BỘ LỌC VÀ TÌM KIẾM)
-    // URL: GET /api/v1/admin/products?status=all&keyword=vong
-    // ==========================================
     @GetMapping
     public ApiResponse<List<AdminProductItemResponse>> getProducts(
             @RequestParam(required = false, defaultValue = "all") String status,
@@ -28,11 +24,6 @@ public class AdminProductController {
         return ApiResponse.ok("Lấy danh sách sản phẩm thành công!", list);
     }
 
-    // ==========================================
-    // 2. API CẬP NHẬT TRẠNG THÁI (KHÓA/ẨN HOẶC MỞ LẠI SẢN PHẨM)
-    // URL: PUT /api/v1/admin/products/{id}/status
-    // Body: { "status": "HIDDEN" }
-    // ==========================================
     @PutMapping("/{id}/status")
     public ApiResponse<AdminProductItemResponse> updateStatus(
             @PathVariable Long id,
@@ -50,10 +41,6 @@ public class AdminProductController {
         }
     }
 
-    // ==========================================
-    // 3. API XÓA SẢN PHẨM VI PHẠM
-    // URL: DELETE /api/v1/admin/products/{id}
-    // ==========================================
     @DeleteMapping("/{id}")
     public ApiResponse<Void> deleteProduct(@PathVariable Long id) {
         adminProductService.deleteProduct(id);

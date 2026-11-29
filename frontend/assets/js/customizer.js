@@ -1,4 +1,3 @@
-// AuraCraft — Customizer (standalone page): numbered charm-slot strip, live total, save + send-to-shop
 document.addEventListener('DOMContentLoaded', () => {
   const TYPE_CONFIG = {
     bracelet: { label: 'Vòng tay', heading: 'Vòng tay của bạn', slotCount: 14 },
@@ -458,9 +457,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   sendModalClose.addEventListener('click', () => { window.location.href = backHref; });
 
-  // ====================================================
-  // XEM CẢ VÒNG THỰC TẾ BẰNG CANVAS 2D (CHUẨN CHARM Ý VUÔNG)
-  // ====================================================
   const previewBtn = document.getElementById('czPreviewCanvasBtn');
   const previewOverlay = document.getElementById('czPreviewModalOverlay');
   const previewCloseBtn = document.getElementById('czPreviewModalClose');

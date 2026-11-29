@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="home-card-price">${formatVND(p.price)}</span>
               ${p.oldPrice ? `<span class="home-card-old-price">${formatVND(p.oldPrice)}</span>` : ""}
             </div>
-            <span style="font-size:13px;color:var(--primary-blue);font-weight:700;">Chi tiết →</span>
+            <span class="home-card-detail-link" style="color:var(--primary-blue);">Chi tiết →</span>
           </div>
         </div>
       </div>
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="home-card-price">${formatVND(p.price)}</span>
               ${p.oldPrice ? `<span class="home-card-old-price">${formatVND(p.oldPrice)}</span>` : ""}
             </div>
-            <span style="font-size:13px;color:#c5221f;font-weight:700;">Xem ngay →</span>
+            <span class="home-card-detail-link" style="color:#c5221f;">Xem ngay →</span>
           </div>
         </div>
       </div>

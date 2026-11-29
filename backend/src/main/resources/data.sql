@@ -11,7 +11,8 @@ VALUES
 (5, 'trang',  'trang@craft.vn',      '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm', 'Đỗ Thảo Trang',   '0934567891', NULL, 'ROLE_ARTISAN',  'PENDING',   0, 'Nghệ nhân gốm thủ công vuốt tay Bát Tràng, nhận nặn cốc và lọ vẽ hoa văn custom.',                'https://behance.net/trangpottery', NOW()),
 (6, 'minh',   'minh@artisan.vn',     '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm', 'Vũ Đức Minh',     '0945678901', NULL, 'ROLE_ARTISAN',  'SUSPENDED', 0, 'Thợ đan len thủ công và thú bông len móc theo yêu cầu.',                                           NULL,                              NOW()),
 (7, 'khang',  'khang@gmail.com',     '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm', 'Hoàng Khang',     '0987654321', NULL, 'ROLE_BUYER',    'ACTIVE',    0, 'Khách hàng thân thiết thích tự phối vòng tay.',                                                    NULL,                              NOW()),
-(8, 'lan',    'lan@gmail.com',       '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm', 'Mai Thị Lan',     '0978123456', NULL, 'ROLE_BUYER',    'ACTIVE',    0, 'Khách mua thích sưu tầm đồ len móc thủ công.',                                                     NULL,                              NOW());
+(8, 'lan',    'lan@gmail.com',       '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm', 'Mai Thị Lan',     '0978123456', NULL, 'ROLE_BUYER',    'ACTIVE',    0, 'Khách mua thích sưu tầm đồ len móc thủ công.',                                                     NULL,                              NOW()),
+(9, 'pvu012354', 'pvu012354@gmail.com', '$2a$10$d8eQNcIRHMJORHGuZwWMFOgU8fpDwSsaMGRgBr/9hTQAv7msMYhWK', 'Phong',        NULL,         NULL, 'ROLE_BUYER',    'ACTIVE',    0, NULL,                                                                                               NULL,                              NOW());
 
 UPDATE users SET password = '$2a$10$WJwoxip.dLnk3Fs9dy15ae2AzwzbeHzMVy6Ojp1MZHCtW.C/vj8Vm' WHERE id IN (1, 2, 3, 4, 5, 6, 7, 8);
 UPDATE users SET username = 'admin' WHERE id = 1 AND (username IS NULL OR username = '');
@@ -49,10 +50,17 @@ VALUES
 (14, 2, 3, 'Dây chuyền bạc 925 cỏ 4 lá may mắn', 'Dây chuyền sợi mảnh thanh lịch, mặt cỏ bốn lá may mắn xoay tròn đính đá zircon lấp lánh.', 550000.00, 620000.00, 15, 'Bạc sáng', 'assets/img/products/necklace_04.jpg', 'ACTIVE', 1, '2026-10-15 10:45:00'),
 (15, 2, 1, 'Lắc chân vintage đính chuông gió', 'Lắc chân bạc phong cách mộc mạc nhẹ nhàng, tôn dáng cổ chân thon thả.', 160000.00, 190000.00, 19, 'Bạc mờ', 'assets/img/products/anket_03.jpg', 'ACTIVE', 0, '2026-10-16 11:10:00'),
 (16, 2, 1, 'Vòng tay ngọc trai nước ngọt baroque', 'Vòng tay chuỗi ngọc trai nuôi nước ngọt dáng baroque tự nhiên độc bản, khóa bạc 925.', 320000.00, 380000.00, 11, 'Trắng ngọc', 'assets/img/products/bracelet_04.jpg', 'ACTIVE', 1, '2026-10-17 14:00:00'),
-(17, 3, 2, 'Gấu bông len móc thỏ tai dài pastel', 'Thú bông đan móc thủ công bằng len milk cotton mềm mịn an toàn cho da, quà tặng sinh nhật.', 250000.00, 290000.00, 20, 'Kem sữa', 'assets/img/products/bracelet_05.jpg', 'ACTIVE', 1, '2026-10-18 09:00:00'),
-(18, 3, 2, 'Móc khóa gấu bông len mini dễ thương', 'Móc khóa thú len móc tay hình gấu nhỏ xinh treo balo, túi xách, quà tặng bạn thân.', 75000.00, 95000.00, 45, 'Nâu sữa', 'assets/img/products/phoneStrap_03.jpg', 'ACTIVE', 0, '2026-10-19 10:00:00'),
-(19, 3, 2, 'Bó hoa len hướng dương móc tay', 'Hoa hướng dương đan móc len thủ công bền đẹp mãi mãi, gói giấy kraft vintage tặng người thương.', 185000.00, 220000.00, 18, 'Vàng nâu', 'assets/img/products/necklace_05.jpg', 'ACTIVE', 1, '2026-10-20 11:00:00'),
-(20, 3, 4, 'Kẹp tóc hoa len móc pastel handmade', 'Bộ kẹp tóc hoa cúc đan len nhiều màu pastel nhẹ nhàng phong cách Hàn Quốc.', 65000.00, 80000.00, 60, 'Hồng pastel', 'assets/img/products/belly_03.jpg', 'ACTIVE', 0, '2026-10-21 12:00:00');
+(17, 3, 2, 'Gấu bông len móc thỏ tai dài pastel', 'Thú bông đan móc thủ công bằng len milk cotton mềm mịn an toàn cho da, quà tặng sinh nhật.', 250000.00, 290000.00, 20, 'Kem sữa', 'assets/img/products/crochet_bunny.jpg', 'ACTIVE', 1, '2026-10-18 09:00:00'),
+(18, 3, 2, 'Móc khóa gấu bông len mini dễ thương', 'Móc khóa thú len móc tay hình gấu nhỏ xinh treo balo, túi xách, quà tặng bạn thân.', 75000.00, 95000.00, 45, 'Nâu sữa', 'assets/img/products/crochet_bear.jpg', 'ACTIVE', 0, '2026-10-19 10:00:00'),
+(19, 3, 2, 'Bó hoa len hướng dương móc tay', 'Hoa hướng dương đan móc len thủ công bền đẹp mãi mãi, gói giấy kraft vintage tặng người thương.', 185000.00, 220000.00, 18, 'Vàng nâu', 'assets/img/products/crochet_sunflower.jpg', 'ACTIVE', 1, '2026-10-20 11:00:00'),
+(20, 3, 4, 'Kẹp tóc hoa len móc pastel handmade', 'Bộ kẹp tóc hoa cúc đan len nhiều màu pastel nhẹ nhàng phong cách Hàn Quốc.', 65000.00, 80000.00, 60, 'Hồng pastel', 'assets/img/products/crochet_sunflower.jpg', 'ACTIVE', 0, '2026-10-21 12:00:00');
+
+UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bunny.jpg' WHERE id = 17 AND thumbnail_url LIKE '%bracelet%';
+UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bear.jpg' WHERE id = 18 AND thumbnail_url LIKE '%phoneStrap%';
+UPDATE products SET thumbnail_url = 'assets/img/products/crochet_sunflower.jpg' WHERE id = 19 AND thumbnail_url LIKE '%necklace%';
+UPDATE products SET thumbnail_url = 'assets/img/products/crochet_sunflower.jpg' WHERE id = 20 AND thumbnail_url LIKE '%belly%';
+UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bear.jpg' WHERE name LIKE '%Gấu%' AND (thumbnail_url LIKE '%bracelet%' OR thumbnail_url LIKE '%bear-sample%');
+UPDATE products SET description = 'Gấu bông len cotton móc tay 100% mềm mịn, đường móc tỉ mỉ, an toàn cho da, thích hợp làm quà tặng.' WHERE name LIKE '%Gấu Bông Len Móc%' AND is_customizable = 0;
 
 -- 4. BẢNG ĐƠN HÀNG MẪU (22 ĐƠN HÀNG TRẢI ĐỀU THÁNG 10 & THÁNG 11 PHỤC VỤ BIỂU ĐỒ & APRIORI)
 INSERT IGNORE INTO orders (id, order_code, buyer_id, total_amount, recipient_name, recipient_phone, shipping_address, payment_method, payment_status, status, created_at)
@@ -144,7 +152,8 @@ INSERT IGNORE INTO cart_sessions (id, user_id, status, order_id, last_activity_a
 VALUES
 (1, 7, 'ABANDONED', NULL, '2026-11-22 20:00:00', '2026-11-22 19:30:00'),
 (2, 8, 'ABANDONED', NULL, '2026-11-23 21:15:00', '2026-11-23 20:45:00'),
-(3, 7, 'ABANDONED', NULL, '2026-11-24 18:00:00', '2026-11-24 17:30:00');
+(3, 7, 'ABANDONED', NULL, '2026-11-24 18:00:00', '2026-11-24 17:30:00'),
+(4, 9, 'ACTIVE',    NULL, '2026-11-29 08:43:42', '2026-11-29 08:43:00');
 
 INSERT IGNORE INTO cart_session_items (id, cart_session_id, product_id, quantity, added_at)
 VALUES
@@ -153,4 +162,40 @@ VALUES
 (3, 2,  7, 1, '2026-11-23 20:46:00'),
 (4, 2, 12, 1, '2026-11-23 20:47:00'),
 (5, 3, 15, 1, '2026-11-24 17:31:00'),
-(6, 3,  4, 1, '2026-11-24 17:32:00');
+(6, 3,  4, 1, '2026-11-24 17:32:00'),
+(8, 4,  2, 1, '2026-11-29 08:43:42'),
+(9, 4,  1, 1, '2026-11-29 08:43:42');
+
+-- 7. GIỎ HÀNG HIỆN TẠI (CART_ITEMS) MẪU CHO TÀI KHOẢN PHONG
+INSERT IGNORE INTO cart_items (id, custom_notes, quantity, product_id, user_id)
+VALUES
+(1, '', 1, 2, 9),
+(2, '', 1, 1, 9);
+
+-- 8. BẢNG LUẬT KẾT HỢP APRIORI (ASSOCIATION_RULES) ĐÃ KHAI PHÁ TỪ DỮ LIỆU PHONG
+INSERT IGNORE INTO association_rules (id, antecedent_product_id, consequent_product_id, support_value, confidence_value, lift_value, rule_explanation, created_at)
+VALUES
+(1,  5,  10, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Armlet Bohemian Vintage bắp tay'' đã mua kèm ''Vòng tay bắp cá tính mạ vàng cổ'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(2,  10,  5, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Vòng tay bắp cá tính mạ vàng cổ'' đã mua kèm ''Armlet Bohemian Vintage bắp tay'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(3,  6,  11, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Vòng bụng hạt cườm đi biển Beachy'' đã mua kèm ''Vòng bụng đi biển ngọc trai nhân tạo'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(4,  11,  6, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Vòng bụng đi biển ngọc trai nhân tạo'' đã mua kèm ''Vòng bụng hạt cườm đi biển Beachy'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(5,  8,  14, 0.08, 1.0,                  5.0,              '100% khách hàng mua ''Dây chuyền đá quý thạch anh khói'' đã mua kèm ''Dây chuyền bạc 925 cỏ 4 lá may mắn'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(6,  14,  8, 0.08, 0.4,                  5.0,              '40% khách hàng mua ''Dây chuyền bạc 925 cỏ 4 lá may mắn'' đã mua kèm ''Dây chuyền đá quý thạch anh khói'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(7,  7,  12, 0.08, 0.33333333333333337,  4.166666666666667,'33% khách hàng mua ''Dây đeo điện thoại handmade pastel'' đã mua kèm ''Dây đeo điện thoại hạt cườm ngôi sao'' (Lift 4,2x)', '2026-11-29 08:47:48'),
+(8,  12,  7, 0.08, 1.0,                  4.166666666666667,'100% khách hàng mua ''Dây đeo điện thoại hạt cườm ngôi sao'' đã mua kèm ''Dây đeo điện thoại handmade pastel'' (Lift 4,2x)', '2026-11-29 08:47:48'),
+(9,  4,  15, 0.04, 0.2,                  5.0,              '20% khách hàng mua ''Lắc chân chuông bạc handmade mạ vàng'' đã mua kèm ''Lắc chân vintage đính chuông gió'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(10, 15,  4, 0.04, 1.0,                  5.0,              '100% khách hàng mua ''Lắc chân vintage đính chuông gió'' đã mua kèm ''Lắc chân chuông bạc handmade mạ vàng'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(11, 19, 20, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Bó hoa len hướng dương móc tay'' đã mua kèm ''Kẹp tóc hoa len móc pastel handmade'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(12, 20, 19, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Kẹp tóc hoa len móc pastel handmade'' đã mua kèm ''Bó hoa len hướng dương móc tay'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(13, 3,   4, 0.08, 1.0,                  5.0,              '100% khách hàng mua ''Dây chuyền mặt trăng thạch anh'' đã mua kèm ''Lắc chân chuông bạc handmade mạ vàng'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(14, 4,   3, 0.08, 0.4,                  5.0,              '40% khách hàng mua ''Lắc chân chuông bạc handmade mạ vàng'' đã mua kèm ''Dây chuyền mặt trăng thạch anh'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(15, 1,   7, 0.16, 1.0,                  4.166666666666667,'100% khách hàng mua ''Vòng tay hạt gỗ thơm & Charm bạc'' đã mua kèm ''Dây đeo điện thoại handmade pastel'' (Lift 4,2x)', '2026-11-29 08:47:48'),
+(16, 7,   1, 0.16, 0.6666666666666667,   4.166666666666667,'67% khách hàng mua ''Dây đeo điện thoại handmade pastel'' đã mua kèm ''Vòng tay hạt gỗ thơm & Charm bạc'' (Lift 4,2x)', '2026-11-29 08:47:48'),
+(17, 2,  16, 0.04, 1.0,                 25.0,              '100% khách hàng mua ''Vòng tay dây da charm hoa'' đã mua kèm ''Vòng tay ngọc trai nước ngọt baroque'' (Lift 25,0x)', '2026-11-29 08:47:48'),
+(18, 16,  2, 0.04, 1.0,                 25.0,              '100% khách hàng mua ''Vòng tay ngọc trai nước ngọt baroque'' đã mua kèm ''Vòng tay dây da charm hoa'' (Lift 25,0x)', '2026-11-29 08:47:48'),
+(19, 13, 14, 0.12, 1.0,                  5.0,              '100% khách hàng mua ''Vòng tay chỉ đỏ may mắn charm tỳ hưu'' đã mua kèm ''Dây chuyền bạc 925 cỏ 4 lá may mắn'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(20, 14, 13, 0.12, 0.6,                  5.0,              '60% khách hàng mua ''Dây chuyền bạc 925 cỏ 4 lá may mắn'' đã mua kèm ''Vòng tay chỉ đỏ may mắn charm tỳ hưu'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(21, 17, 18, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Gấu bông len móc thỏ tai dài pastel'' đã mua kèm ''Móc khóa gấu bông len mini dễ thương'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(22, 18, 17, 0.08, 1.0,                 12.5,              '100% khách hàng mua ''Móc khóa gấu bông len mini dễ thương'' đã mua kèm ''Gấu bông len móc thỏ tai dài pastel'' (Lift 12,5x)', '2026-11-29 08:47:48'),
+(23, 4,   9, 0.08, 0.4,                  5.0,              '40% khách hàng mua ''Lắc chân chuông bạc handmade mạ vàng'' đã mua kèm ''Lắc chân biển vỏ ốc & chuông đồng'' (Lift 5,0x)', '2026-11-29 08:47:48'),
+(24, 9,   4, 0.08, 1.0,                  5.0,              '100% khách hàng mua ''Lắc chân biển vỏ ốc & chuông đồng'' đã mua kèm ''Lắc chân chuông bạc handmade mạ vàng'' (Lift 5,0x)', '2026-11-29 08:47:48');

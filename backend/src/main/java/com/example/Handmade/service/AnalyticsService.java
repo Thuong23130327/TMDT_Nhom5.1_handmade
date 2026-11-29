@@ -20,18 +20,13 @@ import java.util.*;
 public class AnalyticsService {
 
     private final OrderRepository orderRepository;
-    private static final BigDecimal FEE_RATE = new BigDecimal("0.10"); // Phí sàn 10%
+    private static final BigDecimal FEE_RATE = new BigDecimal("0.10");
 
-    // ==========================================
-    // 1. XỬ LÝ BIỂU ĐỒ CỘT DOANH THU THEO NGÀY
-    // ==========================================
     @Transactional(readOnly = true)
     public RevenueChartResponse getRevenueBarChart(LocalDate startDate, LocalDate endDate) {
-        // Mặc định lấy 14 ngày gần nhất nếu không chọn ngày
         LocalDate end = (endDate != null) ? endDate : LocalDate.now();
         LocalDate start = (startDate != null) ? startDate : end.minusDays(14);
 
-        // 1.1 Khởi tạo sẵn khung ngày (LinkedHashMap giữ đúng thứ tự từ ngày cũ đến mới)
         Map<String, BigDecimal> gmvMap = new LinkedHashMap<>();
         DateTimeFormatter dayFormatter = DateTimeFormatter.ofPattern("dd/MM");
         LocalDate current = start;
@@ -40,11 +35,9 @@ public class AnalyticsService {
             current = current.plusDays(1);
         }
 
-        // 1.2 Lấy đơn hàng từ DB trong khoảng ngày (từ 00:00:00 của start đến 23:59:59 của end)
         List<Order> orders = orderRepository.findByCreatedAtBetweenOrderByCreatedAtAsc(
                 start.atStartOfDay(), end.atTime(23, 59, 59));
 
-        // Cộng dồn tiền vào ngày tương ứng
         for (Order o : orders) {
             if (o.getCreatedAt() != null && o.getTotalAmount() != null) {
                 String key = o.getCreatedAt().format(dayFormatter);
@@ -54,7 +47,6 @@ public class AnalyticsService {
             }
         }
 
-        // 1.3 Tách dữ liệu thành 2 danh sách riêng biệt: labels và data
         List<String> labels = new ArrayList<>(gmvMap.keySet());
         List<BigDecimal> gmvData = new ArrayList<>();
         List<BigDecimal> feeData = new ArrayList<>();
@@ -70,7 +62,6 @@ public class AnalyticsService {
 
         BigDecimal totalFee = totalGmv.multiply(FEE_RATE).setScale(0, RoundingMode.HALF_UP);
 
-        // Đóng gói DTO trả về
         return RevenueChartResponse.builder()
                 .labels(labels)
                 .gmvData(gmvData)
@@ -82,12 +73,8 @@ public class AnalyticsService {
                 .build();
     }
 
-    // ==========================================
-    // 2. XỬ LÝ BIỂU ĐỒ TRÒN TỶ TRỌNG DANH MỤC
-    // ==========================================
     @Transactional(readOnly = true)
     public CategoryChartResponse getCategoryPieChart() {
-        // Lấy kết quả GROUP BY từ Repository
         List<Object[]> rawList = orderRepository.getRevenueByCategory();
         List<String> labels = new ArrayList<>();
         List<BigDecimal> data = new ArrayList<>();
@@ -104,7 +91,6 @@ public class AnalyticsService {
             }
         }
 
-        // Bảng màu cho từng miếng bánh
         List<String> colors = Arrays.asList("#425B9A", "#D4AF37", "#2ECC71", "#E74C3C", "#9B59B6", "#1ABC9C");
 
         return CategoryChartResponse.builder()
