@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const json = await res.json();
-      if (res.ok && (json.code === 1000 || json.success)) {
+      if (res.ok && (json.code === 200 || json.code === 201 || json.code === 1000 || json.success)) {
         feedback.style.color = "#27ae60";
         feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã cập nhật trạng thái của <strong>${user.fullName || user.email}</strong> thành "<strong>${statusLabels[newStatus]}</strong>".`;
         user.status = newStatus;

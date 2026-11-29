@@ -278,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const json = await res.json();
-      if (res.ok && (json.code === 1000 || json.success)) {
+      if (res.ok && (json.code === 200 || json.code === 201 || json.code === 1000 || json.success)) {
         if (feedbackEl) {
           feedbackEl.style.color = "#27ae60";
           feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã cập nhật thành công đơn #${orderCode}!`;

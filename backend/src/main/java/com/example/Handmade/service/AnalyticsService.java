@@ -1,5 +1,6 @@
 package com.example.Handmade.service;
 
+import com.example.Handmade.dto.AnalyticsDtos.AnalyticsSummaryResponse;
 import com.example.Handmade.dto.AnalyticsDtos.CategoryChartResponse;
 import com.example.Handmade.dto.AnalyticsDtos.RevenueChartResponse;
 import com.example.Handmade.model.Order;
@@ -111,6 +112,33 @@ public class AnalyticsService {
                 .data(data)
                 .colors(colors)
                 .totalAmount(totalAmount)
+                .build();
+    }
+
+    @Transactional(readOnly = true)
+    public AnalyticsSummaryResponse getSummary() {
+        List<Order> orders = orderRepository.findAll();
+        BigDecimal totalGmv = BigDecimal.ZERO;
+        long completed = 0;
+
+        for (Order o : orders) {
+            if (o.getStatus() != Order.OrderStatus.CANCELLED && o.getTotalAmount() != null) {
+                totalGmv = totalGmv.add(o.getTotalAmount());
+            }
+            if (o.getStatus() == Order.OrderStatus.COMPLETED || o.getStatus() == Order.OrderStatus.CRAFTING) {
+                completed++;
+            }
+        }
+
+        BigDecimal totalFee = totalGmv.multiply(FEE_RATE).setScale(0, RoundingMode.HALF_UP);
+        BigDecimal paidToArtisans = totalGmv.subtract(totalFee);
+
+        return AnalyticsSummaryResponse.builder()
+                .totalGmv(totalGmv)
+                .totalFee(totalFee)
+                .paidToArtisans(paidToArtisans)
+                .totalOrders((long) orders.size())
+                .completedOrders(completed)
                 .build();
     }
 }

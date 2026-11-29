@@ -360,4 +360,175 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = `checkout.html?orderId=${orderData.id}`;
   });
   sendModalClose.addEventListener('click', () => { window.location.href = backHref; });
+
+  // ====================================================
+  // XEM CẢ VÒNG THỰC TẾ BẰNG CANVAS 2D (CHUẨN CHARM Ý VUÔNG)
+  // ====================================================
+  const previewBtn = document.getElementById('czPreviewCanvasBtn');
+  const previewOverlay = document.getElementById('czPreviewModalOverlay');
+  const previewCloseBtn = document.getElementById('czPreviewModalClose');
+  const previewCanvas = document.getElementById('czPreviewCanvas');
+  const previewSummary = document.getElementById('czPreviewSummary');
+  const downloadCanvasBtn = document.getElementById('czDownloadCanvasBtn');
+  const metalSilverBtn = document.getElementById('czMetalSilverBtn');
+  const metalGoldBtn = document.getElementById('czMetalGoldBtn');
+
+  let previewMetal = 'silver';
+  const previewImgCache = {};
+
+  function loadPreviewImage(src) {
+    if (!src) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      if (previewImgCache[src]) return resolve(previewImgCache[src]);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { previewImgCache[src] = img; resolve(img); };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function drawItalianCharmLink(ctx, x, y, w, h, slotItem) {
+    const bevelH = 5;
+    const isGold = previewMetal === 'gold';
+    const topColor = isGold ? '#F6E18A' : '#ECEFF1';
+    const botColor = isGold ? '#B98E23' : '#90979F';
+    const midColor = isGold ? '#E2BD50' : '#CFD5DB';
+    const borderColor = isGold ? '#9B761A' : '#737A82';
+
+    ctx.fillStyle = midColor;
+    ctx.fillRect(x, y, w, h);
+
+    const topGrad = ctx.createLinearGradient(x, y, x, y + bevelH);
+    topGrad.addColorStop(0, topColor);
+    topGrad.addColorStop(1, midColor);
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(x, y, w, bevelH);
+
+    const botGrad = ctx.createLinearGradient(x, y + h - bevelH, x, y + h);
+    botGrad.addColorStop(0, midColor);
+    botGrad.addColorStop(1, botColor);
+    ctx.fillStyle = botGrad;
+    ctx.fillRect(x, y + h - bevelH, w, bevelH);
+
+    const innerX = x + 2;
+    const innerY = y + bevelH;
+    const innerW = w - 4;
+    const innerH = h - bevelH * 2;
+
+    const img = slotItem && slotItem.image ? await loadPreviewImage(slotItem.image) : null;
+    if (img) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(innerX, innerY, innerW, innerH);
+      ctx.drawImage(img, innerX, innerY, innerW, innerH);
+    } else if (slotItem) {
+      ctx.fillStyle = slotItem.color || '#D9789A';
+      ctx.fillRect(innerX, innerY, innerW, innerH);
+    } else {
+      const plainGrad = ctx.createLinearGradient(innerX, innerY, innerX + innerW, innerY);
+      plainGrad.addColorStop(0, midColor);
+      plainGrad.addColorStop(0.5, topColor);
+      plainGrad.addColorStop(1, midColor);
+      ctx.fillStyle = plainGrad;
+      ctx.fillRect(innerX, innerY, innerW, innerH);
+    }
+
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  }
+
+  async function renderPreviewCanvas() {
+    if (!previewCanvas) return;
+    const ctx = previewCanvas.getContext('2d');
+    const cols = Math.ceil(totalSlots / 2);
+    const linkW = Math.min(48, Math.floor((previewCanvas.width - 40) / cols));
+    const linkH = 44;
+    const row1Count = cols;
+    const row2Count = totalSlots - cols;
+
+    const startX1 = (previewCanvas.width - row1Count * linkW) / 2;
+    const startX2 = (previewCanvas.width - row2Count * linkW) / 2;
+    const row1Y = 38;
+    const row2Y = 114;
+
+    ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.16)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(startX1, row1Y, row1Count * linkW, linkH);
+    if (row2Count > 0) ctx.fillRect(startX2, row2Y, row2Count * linkW, linkH);
+    ctx.restore();
+
+    for (let i = 0; i < totalSlots; i++) {
+      const isRow1 = i < row1Count;
+      const col = isRow1 ? i : (i - row1Count);
+      const x = (isRow1 ? startX1 : startX2) + col * linkW;
+      const y = isRow1 ? row1Y : row2Y;
+      await drawItalianCharmLink(ctx, x, y, linkW, linkH, slots[i]);
+    }
+
+    ctx.fillStyle = '#888';
+    ctx.font = '11px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    for (let i = 0; i < totalSlots; i++) {
+      const isRow1 = i < row1Count;
+      const col = isRow1 ? i : (i - row1Count);
+      const x = (isRow1 ? startX1 : startX2) + col * linkW + linkW / 2;
+      const y = (isRow1 ? row1Y : row2Y) + linkH + 14;
+      ctx.fillText(String(i + 1), x, y);
+    }
+
+    const total = slots.reduce((sum, p) => sum + (p ? p.price : 0), 0);
+    if (previewSummary) {
+      previewSummary.textContent = `${totalSlots} mắt · ${formatVND(total)}`;
+    }
+  }
+
+  if (previewBtn && previewOverlay) {
+    previewBtn.addEventListener('click', () => {
+      renderPreviewCanvas();
+      previewOverlay.classList.add('active');
+      previewOverlay.style.display = 'flex';
+    });
+
+    const closePreview = () => {
+      previewOverlay.classList.remove('active');
+      previewOverlay.style.display = 'none';
+    };
+
+    if (previewCloseBtn) previewCloseBtn.addEventListener('click', closePreview);
+    previewOverlay.addEventListener('click', (e) => {
+      if (e.target === previewOverlay) closePreview();
+    });
+  }
+
+  if (metalSilverBtn && metalGoldBtn) {
+    metalSilverBtn.addEventListener('click', () => {
+      previewMetal = 'silver';
+      metalSilverBtn.style.borderColor = '#333';
+      metalGoldBtn.style.borderColor = '#ccc';
+      renderPreviewCanvas();
+    });
+    metalGoldBtn.addEventListener('click', () => {
+      previewMetal = 'gold';
+      metalGoldBtn.style.borderColor = '#333';
+      metalSilverBtn.style.borderColor = '#ccc';
+      renderPreviewCanvas();
+    });
+  }
+
+  if (downloadCanvasBtn && previewCanvas) {
+    downloadCanvasBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'vong-charm-auracraft.png';
+      link.href = previewCanvas.toDataURL('image/png');
+      link.click();
+    });
+  }
 });
