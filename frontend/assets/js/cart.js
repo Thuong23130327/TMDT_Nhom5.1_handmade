@@ -16,14 +16,16 @@ function formatVND(amount) {
   return Number(amount).toLocaleString("vi-VN") + "đ";
 }
 
-async function loadCart() {
+async function loadCart(showLoading = true) {
   const container = document.querySelector(".cart-items");
   const summaryEl = document.querySelector(".cart-summary");
 
   if (!container) return;
   if (!requireLogin()) return;
 
-  container.innerHTML = '<p class="loading-msg" style="text-align:center;padding:40px;color:#888"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải giỏ hàng...</p>';
+  if (showLoading) {
+    container.innerHTML = '<p class="loading-msg" style="text-align:center;padding:40px;color:#888"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải giỏ hàng...</p>';
+  }
 
   try {
     const cart = await window.AuraCraft.apiGet("/cart");
@@ -127,6 +129,8 @@ function renderCart(cart, container, summaryEl) {
       0
     );
     const subtotal = Number(cart.totalAmount ?? cart.totalPrice ?? computedSubtotal) || computedSubtotal;
+    const computedSubtotal = cart.items.reduce((sum, i) => sum + Number(i.subtotal || (i.unitPrice * i.quantity) || 0), 0);
+    const subtotal = Number(cart.total ?? cart.totalAmount ?? computedSubtotal);
     const total = subtotal + SHIPPING_FEE;
 
     summaryEl.style.display = "";
@@ -171,7 +175,7 @@ function attachCartEvents() {
       try {
         btn.disabled = true;
         await window.AuraCraft.apiPut(`/cart/${id}`, { quantity: newQty });
-        await loadCart();
+        await loadCart(false);
         if (window.AuraCraft?.updateCartBadge) window.AuraCraft.updateCartBadge();
       } catch (err) {
         alert(err.message);
@@ -204,7 +208,7 @@ function attachCartEvents() {
 async function removeCartItem(id) {
   try {
     await window.AuraCraft.apiDelete(`/cart/${id}`);
-    await loadCart();
+    await loadCart(false);
     if (window.AuraCraft?.updateCartBadge) window.AuraCraft.updateCartBadge();
   } catch (err) {
     alert("Không thể xóa sản phẩm: " + err.message);
