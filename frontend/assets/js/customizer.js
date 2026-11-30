@@ -33,17 +33,76 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('czHeading').textContent = product ? `Custom: ${product.name}` : cfg.heading;
   updateShopHeader();
 
-  // Kho Charm Ý (Mắt vuông)
-  const C_DAISY     = { name: 'Mắt Charm Hoa cúc', price: 35000, image: '../assets/img/custom/charm_daisy.jpg' };
-  const C_HEART     = { name: 'Mắt Charm Trái tim', price: 35000, image: '../assets/img/custom/charm_heart.jpg' };
-  const C_MOON      = { name: 'Mắt Charm Trăng sao', price: 38000, image: '../assets/img/custom/charm_moon.jpg' };
-  const C_CLOVER    = { name: 'Mắt Charm Cỏ 4 lá', price: 38000, image: '../assets/img/custom/charm_clover.jpg' };
-  const C_BUTTERFLY = { name: 'Mắt Charm Bướm xanh', price: 40000, image: '../assets/img/custom/charm_butterfly.jpg' };
-  const C_PLAIN_SLV = { name: 'Mắt trơn Bạc Ý', price: 15000, image: '', color: '#CFD5DB' };
-  const C_PLAIN_GLD = { name: 'Mắt trơn Vàng 18K', price: 22000, image: '', color: '#E5C158' };
-  const C_LETTER_H  = { name: 'Mắt chữ H', price: 25000, image: '../assets/img/products/letter_H.png' };
-  const C_LETTER_T  = { name: 'Mắt chữ T', price: 25000, image: '../assets/img/products/letter_T.png' };
-  const C_LETTER_U  = { name: 'Mắt chữ U', price: 25000, image: '../assets/img/products/letter_U.png' };
+  // Kho Charm Ý (Mắt vuông & Tròn)
+  const C_DAISY     = { name: 'Charm Hoa Cúc', price: 35000, image: '../assets/img/custom/charm_daisy.jpg' };
+  const C_HEART     = { name: 'Charm Trái Tim', price: 35000, image: '../assets/img/custom/charm_heart.jpg' };
+  const C_MOON      = { name: 'Charm Trăng Sao', price: 38000, image: '../assets/img/custom/charm_moon.jpg' };
+  const C_CLOVER    = { name: 'Charm Cỏ 4 Lá', price: 38000, image: '../assets/img/custom/charm_clover.jpg' };
+  const C_BUTTERFLY = { name: 'Charm Bướm Xanh', price: 40000, image: '../assets/img/custom/charm_butterfly.jpg' };
+  const C_PLAIN_SLV = { name: 'Mắt Trơn Bạc Ý', price: 15000, image: '', color: '#CFD5DB' };
+  const C_PLAIN_GLD = { name: 'Mắt Trơn Vàng 18K', price: 22000, image: '', color: '#E5C158' };
+
+  // Bộ Charm Biển & Thiên Nhiên
+  const C_BEACH_SUNSET   = { name: 'Charm Hoàng Hôn Biển', price: 42000, image: '../assets/img/custom/italian/charm_beach_sunset.png' };
+  const C_BEACH_UMBRELLA = { name: 'Charm Dù Biển Pastel', price: 42000, image: '../assets/img/custom/italian/charm_beach_umbrella.png' };
+  const C_BEACH_STARFISH = { name: 'Charm Sao Biển Mùa Hè', price: 42000, image: '../assets/img/custom/italian/charm_beach_starfish.png' };
+  const C_NATURE_HILLS   = { name: 'Charm Đồi Xanh Bình Minh', price: 40000, image: '../assets/img/custom/italian/charm_nature_hills.png' };
+  const C_BEACH_ISLAND   = { name: 'Charm Đảo Dừa Nhiệt Đới', price: 42000, image: '../assets/img/custom/italian/charm_beach_island.png' };
+  const C_OCEAN_STINGRAY = { name: 'Charm Cá Đuối Đại Dương', price: 45000, image: '../assets/img/custom/italian/charm_ocean_stingray.png' };
+  const C_BEACH_SUMMER   = { name: 'Charm Bãi Biển Nắng Vàng', price: 42000, image: '../assets/img/custom/italian/charm_beach_summer.png' };
+
+  // Bộ Charm 12 Cung Hoàng Đạo
+  const C_ZODIAC_ARIES       = { name: 'Charm Cung Bạch Dương', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_aries.png' };
+  const C_ZODIAC_TAURUS      = { name: 'Charm Cung Kim Ngưu', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_taurus.png' };
+  const C_ZODIAC_GEMINI      = { name: 'Charm Cung Song Tử', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_gemini.png' };
+  const C_ZODIAC_CANCER      = { name: 'Charm Cung Cự Giải', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_cancer.png' };
+  const C_ZODIAC_LEO         = { name: 'Charm Cung Sư Tử', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_leo.png' };
+  const C_ZODIAC_VIRGO       = { name: 'Charm Cung Xử Nữ', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_virgo.png' };
+  const C_ZODIAC_LIBRA       = { name: 'Charm Cung Thiên Bình', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_libra.png' };
+  const C_ZODIAC_SCORPIO     = { name: 'Charm Cung Thiên Yết', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_scorpio.png' };
+  const C_ZODIAC_SAGITTARIUS = { name: 'Charm Cung Nhân Mã', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_sagittarius.png' };
+  const C_ZODIAC_CAPRICORN   = { name: 'Charm Cung Ma Kết', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_capricorn.png' };
+  const C_ZODIAC_AQUARIUS    = { name: 'Charm Cung Bảo Bình', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_aquarius.png' };
+  const C_ZODIAC_PISCES      = { name: 'Charm Cung Song Ngư', price: 32000, image: '../assets/img/custom/italian/charm_zodiac_pisces.png' };
+
+  // Bộ Charm Số Đen Tráng Men (0-9)
+  const C_NUM_0 = { name: 'Charm Số 0', price: 25000, image: '../assets/img/custom/italian/charm_number_0.png' };
+  const C_NUM_1 = { name: 'Charm Số 1', price: 25000, image: '../assets/img/custom/italian/charm_number_1.png' };
+  const C_NUM_2 = { name: 'Charm Số 2', price: 25000, image: '../assets/img/custom/italian/charm_number_2.png' };
+  const C_NUM_3 = { name: 'Charm Số 3', price: 25000, image: '../assets/img/custom/italian/charm_number_3.png' };
+  const C_NUM_4 = { name: 'Charm Số 4', price: 25000, image: '../assets/img/custom/italian/charm_number_4.png' };
+  const C_NUM_5 = { name: 'Charm Số 5', price: 25000, image: '../assets/img/custom/italian/charm_number_5.png' };
+  const C_NUM_6 = { name: 'Charm Số 6', price: 25000, image: '../assets/img/custom/italian/charm_number_6.png' };
+  const C_NUM_7 = { name: 'Charm Số 7', price: 25000, image: '../assets/img/custom/italian/charm_number_7.png' };
+  const C_NUM_8 = { name: 'Charm Số 8', price: 25000, image: '../assets/img/custom/italian/charm_number_8.png' };
+  const C_NUM_9 = { name: 'Charm Số 9', price: 25000, image: '../assets/img/custom/italian/charm_number_9.png' };
+
+  // Bộ Charm Chữ Cái Vàng Gold
+  const C_LETTER_A = { name: 'Charm Chữ A', price: 28000, image: '../assets/img/custom/italian/charm_letter_a.png' };
+  const C_LETTER_B = { name: 'Charm Chữ B', price: 28000, image: '../assets/img/custom/italian/charm_letter_b.png' };
+  const C_LETTER_C = { name: 'Charm Chữ C', price: 28000, image: '../assets/img/custom/italian/charm_letter_c.png' };
+  const C_LETTER_D = { name: 'Charm Chữ D', price: 28000, image: '../assets/img/custom/italian/charm_letter_d.png' };
+  const C_LETTER_E = { name: 'Charm Chữ E', price: 28000, image: '../assets/img/custom/italian/charm_letter_e.png' };
+  const C_LETTER_F = { name: 'Charm Chữ F', price: 28000, image: '../assets/img/custom/italian/charm_letter_f.png' };
+  const C_LETTER_G = { name: 'Charm Chữ G', price: 28000, image: '../assets/img/custom/italian/charm_letter_g.png' };
+  const C_LETTER_H = { name: 'Charm Chữ H', price: 28000, image: '../assets/img/custom/italian/charm_letter_h.png' };
+  const C_LETTER_I = { name: 'Charm Chữ I', price: 28000, image: '../assets/img/custom/italian/charm_letter_i.png' };
+  const C_LETTER_J = { name: 'Charm Chữ J', price: 28000, image: '../assets/img/custom/italian/charm_letter_j.png' };
+  const C_LETTER_K = { name: 'Charm Chữ K', price: 28000, image: '../assets/img/custom/italian/charm_letter_k.png' };
+  const C_LETTER_L = { name: 'Charm Chữ L', price: 28000, image: '../assets/img/custom/italian/charm_letter_l.png' };
+  const C_LETTER_M = { name: 'Charm Chữ M', price: 28000, image: '../assets/img/custom/italian/charm_letter_m.png' };
+  const C_LETTER_N = { name: 'Charm Chữ N', price: 28000, image: '../assets/img/custom/italian/charm_letter_n.png' };
+  const C_LETTER_O = { name: 'Charm Chữ O', price: 28000, image: '../assets/img/custom/italian/charm_letter_o.png' };
+  const C_LETTER_P = { name: 'Charm Chữ P', price: 28000, image: '../assets/img/custom/italian/charm_letter_p.png' };
+  const C_LETTER_Q = { name: 'Charm Chữ Q', price: 28000, image: '../assets/img/custom/italian/charm_letter_q.png' };
+  const C_LETTER_R = { name: 'Charm Chữ R', price: 28000, image: '../assets/img/custom/italian/charm_letter_r.png' };
+  const C_LETTER_T = { name: 'Charm Chữ T', price: 28000, image: '../assets/img/products/letter_T.png' };
+  const C_LETTER_U = { name: 'Charm Chữ U', price: 28000, image: '../assets/img/custom/italian/charm_letter_u.png' };
+  const C_LETTER_V = { name: 'Charm Chữ V', price: 28000, image: '../assets/img/custom/italian/charm_letter_v.png' };
+  const C_LETTER_W = { name: 'Charm Chữ W', price: 28000, image: '../assets/img/custom/italian/charm_letter_w.png' };
+  const C_LETTER_X = { name: 'Charm Chữ X', price: 28000, image: '../assets/img/custom/italian/charm_letter_x.png' };
+  const C_LETTER_Y = { name: 'Charm Chữ Y', price: 28000, image: '../assets/img/custom/italian/charm_letter_y.png' };
+  const C_LETTER_Z = { name: 'Charm Chữ Z', price: 28000, image: '../assets/img/custom/italian/charm_letter_z.png' };
 
   // Kho Hạt tròn (Phong thủy & Tự nhiên)
   const B_WOOD       = { name: 'Hạt Gỗ Trầm', price: 15000, image: '../assets/img/custom/bead_wood.jpg', color: '#8B5E3C' };
@@ -55,50 +114,63 @@ document.addEventListener('DOMContentLoaded', () => {
   const B_AQUA       = { name: 'Hạt Đá Aquamarine', price: 30000, image: '../assets/img/custom/bead_aquamarine.jpg', color: '#4FB0C6' };
   const B_AMBER      = { name: 'Hạt Hổ Phách Vàng', price: 36000, image: '../assets/img/custom/bead_amber.jpg', color: '#D4882A' };
 
-  // Bộ sưu tập riêng của từng thợ / xưởng
+  // Bộ đầy đủ toàn bộ Charm Ý & Hạt tròn (dành cho Shop Anna để demo đầy đủ nhất)
+  const ALL_ITALIAN_CHARMS = [
+    C_DAISY, C_HEART, C_MOON, C_BUTTERFLY, C_CLOVER, C_PLAIN_SLV, C_PLAIN_GLD,
+    C_BEACH_SUNSET, C_BEACH_UMBRELLA, C_BEACH_STARFISH, C_NATURE_HILLS, C_BEACH_ISLAND, C_OCEAN_STINGRAY, C_BEACH_SUMMER,
+    C_ZODIAC_ARIES, C_ZODIAC_TAURUS, C_ZODIAC_GEMINI, C_ZODIAC_CANCER, C_ZODIAC_LEO, C_ZODIAC_VIRGO,
+    C_ZODIAC_LIBRA, C_ZODIAC_SCORPIO, C_ZODIAC_SAGITTARIUS, C_ZODIAC_CAPRICORN, C_ZODIAC_AQUARIUS, C_ZODIAC_PISCES,
+    C_NUM_0, C_NUM_1, C_NUM_2, C_NUM_3, C_NUM_4, C_NUM_5, C_NUM_6, C_NUM_7, C_NUM_8, C_NUM_9,
+    C_LETTER_A, C_LETTER_B, C_LETTER_C, C_LETTER_D, C_LETTER_E, C_LETTER_F, C_LETTER_G, C_LETTER_H,
+    C_LETTER_I, C_LETTER_J, C_LETTER_K, C_LETTER_L, C_LETTER_M, C_LETTER_N, C_LETTER_O, C_LETTER_P,
+    C_LETTER_Q, C_LETTER_R, C_LETTER_T, C_LETTER_U, C_LETTER_V, C_LETTER_W, C_LETTER_X, C_LETTER_Y, C_LETTER_Z
+  ];
+  const ALL_BEADS = [B_WOOD, B_AMETHYST, B_PEARL, B_JADE, B_ROSE, B_OBSIDIAN, B_AQUA, B_AMBER];
+
+  // Bộ sưu tập riêng của từng thợ / xưởng (dàn trải theo phong cách từng shop)
   const SHOP_CATALOGS = {
     'Xưởng Mộc An': {
-      italian: [C_CLOVER, C_DAISY, C_MOON, C_PLAIN_SLV, C_LETTER_H, C_LETTER_T],
+      italian: [C_CLOVER, C_DAISY, C_MOON, C_NATURE_HILLS, C_ZODIAC_CAPRICORN, C_ZODIAC_TAURUS, C_ZODIAC_VIRGO, C_NUM_6, C_NUM_8, C_NUM_9, C_LETTER_A, C_LETTER_M, C_LETTER_N, C_PLAIN_SLV],
       beaded:  [B_WOOD, B_AMBER, B_OBSIDIAN, B_JADE, B_PEARL]
     },
     'Anna Nguyễn': {
-      italian: [C_DAISY, C_HEART, C_MOON, C_BUTTERFLY, C_CLOVER, C_PLAIN_SLV, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
-      beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMETHYST]
+      italian: ALL_ITALIAN_CHARMS,
+      beaded:  ALL_BEADS
     },
     'Shop Anna (Charm Ý S925)': {
-      italian: [C_DAISY, C_HEART, C_MOON, C_BUTTERFLY, C_CLOVER, C_PLAIN_SLV, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
-      beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMETHYST]
+      italian: ALL_ITALIAN_CHARMS,
+      beaded:  ALL_BEADS
     },
     'Silver Soul Studio': {
-      italian: [C_MOON, C_BUTTERFLY, C_HEART, C_PLAIN_SLV, C_LETTER_T, C_LETTER_U],
+      italian: [C_MOON, C_BUTTERFLY, C_HEART, C_ZODIAC_ARIES, C_ZODIAC_GEMINI, C_ZODIAC_SCORPIO, C_ZODIAC_SAGITTARIUS, C_ZODIAC_AQUARIUS, C_ZODIAC_LIBRA, C_NUM_1, C_NUM_3, C_NUM_7, C_LETTER_E, C_LETTER_G, C_LETTER_I, C_LETTER_J, C_LETTER_R, C_LETTER_V, C_PLAIN_SLV],
       beaded:  [B_AMETHYST, B_AQUA, B_OBSIDIAN, B_PEARL]
     },
     'Ngọc Craft': {
-      italian: [C_CLOVER, C_MOON, C_PLAIN_GLD, C_LETTER_H],
+      italian: [C_CLOVER, C_MOON, C_NATURE_HILLS, C_ZODIAC_TAURUS, C_ZODIAC_CANCER, C_ZODIAC_VIRGO, C_ZODIAC_CAPRICORN, C_NUM_2, C_NUM_5, C_NUM_6, C_NUM_8, C_LETTER_D, C_LETTER_H, C_LETTER_P, C_LETTER_Q, C_PLAIN_GLD],
       beaded:  [B_JADE, B_AMETHYST, B_ROSE, B_AQUA, B_AMBER, B_OBSIDIAN]
     },
     'Handmade By My': {
-      italian: [C_DAISY, C_HEART, C_BUTTERFLY, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T],
+      italian: [C_DAISY, C_HEART, C_BUTTERFLY, C_BEACH_UMBRELLA, C_BEACH_STARFISH, C_ZODIAC_PISCES, C_ZODIAC_CANCER, C_ZODIAC_LIBRA, C_NUM_0, C_NUM_2, C_NUM_4, C_LETTER_B, C_LETTER_F, C_LETTER_H, C_LETTER_L, C_LETTER_T, C_PLAIN_GLD],
       beaded:  [B_PEARL, B_ROSE, B_AQUA, B_AMBER]
     },
     'Vũ Đức Minh': {
-      italian: [C_HEART, C_CLOVER, C_DAISY, C_PLAIN_GLD, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      italian: [C_HEART, C_CLOVER, C_DAISY, C_NUM_0, C_NUM_1, C_NUM_2, C_NUM_3, C_NUM_4, C_NUM_5, C_LETTER_A, C_LETTER_D, C_LETTER_H, C_LETTER_M, C_LETTER_T, C_LETTER_U, C_LETTER_V, C_LETTER_W, C_PLAIN_GLD],
       beaded:  [B_WOOD, B_PEARL, B_ROSE, B_AMBER]
     },
     'Trần Bảo': {
-      italian: [C_MOON, C_BUTTERFLY, C_DAISY, C_PLAIN_SLV, C_LETTER_T],
+      italian: [C_MOON, C_BUTTERFLY, C_OCEAN_STINGRAY, C_BEACH_SUNSET, C_BEACH_ISLAND, C_ZODIAC_LEO, C_ZODIAC_SCORPIO, C_ZODIAC_SAGITTARIUS, C_NUM_3, C_NUM_7, C_NUM_9, C_LETTER_K, C_LETTER_O, C_LETTER_T, C_LETTER_X, C_LETTER_Z, C_PLAIN_SLV],
       beaded:  [B_AQUA, B_JADE, B_AMETHYST, B_PEARL]
     },
     'Vintage Vibes': {
-      italian: [C_MOON, C_CLOVER, C_PLAIN_GLD, C_PLAIN_SLV, C_LETTER_H],
+      italian: [C_MOON, C_CLOVER, C_NATURE_HILLS, C_ZODIAC_CAPRICORN, C_ZODIAC_TAURUS, C_ZODIAC_ARIES, C_NUM_4, C_NUM_5, C_NUM_8, C_LETTER_C, C_LETTER_G, C_LETTER_H, C_LETTER_R, C_LETTER_V, C_LETTER_Y, C_PLAIN_GLD, C_PLAIN_SLV],
       beaded:  [B_OBSIDIAN, B_AMBER, B_WOOD, B_JADE]
     },
     'Beachy Crafts': {
-      italian: [C_BUTTERFLY, C_DAISY, C_HEART, C_PLAIN_SLV, C_LETTER_U],
+      italian: [C_BEACH_SUNSET, C_BEACH_UMBRELLA, C_BEACH_STARFISH, C_BEACH_ISLAND, C_OCEAN_STINGRAY, C_BEACH_SUMMER, C_NATURE_HILLS, C_BUTTERFLY, C_DAISY, C_ZODIAC_PISCES, C_ZODIAC_AQUARIUS, C_LETTER_B, C_LETTER_U, C_PLAIN_SLV],
       beaded:  [B_PEARL, B_AQUA, B_ROSE, B_AMBER]
     },
     'Cute Phone': {
-      italian: [C_HEART, C_DAISY, C_BUTTERFLY, C_CLOVER, C_LETTER_H, C_LETTER_T, C_LETTER_U],
+      italian: [C_HEART, C_DAISY, C_BUTTERFLY, C_BEACH_UMBRELLA, C_BEACH_STARFISH, C_NUM_0, C_NUM_1, C_NUM_6, C_NUM_8, C_NUM_9, C_LETTER_A, C_LETTER_C, C_LETTER_H, C_LETTER_K, C_LETTER_M, C_LETTER_N, C_LETTER_T, C_LETTER_U, C_LETTER_Y],
       beaded:  [B_ROSE, B_PEARL, B_AQUA, B_AMETHYST]
     }
   };
@@ -116,13 +188,26 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  let braceletStyle = 'italian'; // 'italian' | 'beaded'
+  const requestedStyle = params.get('style');
+  let braceletStyle = (requestedStyle === 'beaded' || (product && /hạt|gỗ|ngọc trai|đá|thạch anh/i.test(product.name)))
+    ? 'beaded'
+    : 'italian';
   let LIBRARY_ITEMS = getShopCatalog(shopName)[braceletStyle];
 
   const styleSelect = document.getElementById('czBraceletStyle');
+  const textAutofillEl = document.getElementById('czTextAutofill');
+  function syncStyleUI() {
+    if (styleSelect) styleSelect.value = braceletStyle;
+    if (textAutofillEl) {
+      textAutofillEl.style.display = (braceletStyle === 'beaded') ? 'none' : '';
+    }
+  }
+  syncStyleUI();
+
   if (styleSelect) {
     styleSelect.addEventListener('change', (e) => {
       braceletStyle = e.target.value;
+      syncStyleUI();
       LIBRARY_ITEMS = getShopCatalog(shopName)[braceletStyle];
       slots = new Array(totalSlots).fill(null);
       renderLibrary();
@@ -168,9 +253,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sizeSelect = document.getElementById('czSlotSize');
   if (sizeSelect) {
-    if ([14, 16, 18, 20].includes(totalSlots)) {
-      sizeSelect.value = totalSlots;
+    if (![...sizeSelect.options].some(o => Number(o.value) === totalSlots)) {
+      const opt = document.createElement('option');
+      opt.value = String(totalSlots);
+      opt.textContent = `${totalSlots} vị trí (Mặc định)`;
+      sizeSelect.insertBefore(opt, sizeSelect.firstChild);
     }
+    sizeSelect.value = String(totalSlots);
     sizeSelect.addEventListener('change', (e) => {
       const newSize = parseInt(e.target.value, 10);
       if (newSize > totalSlots) {
@@ -180,6 +269,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       totalSlots = newSize;
       refreshAll();
+    });
+  }
+
+  const clearAllBtn = document.getElementById('czClearAllBtn');
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+      if (filledCount() === 0) return;
+      if (confirm('Xóa toàn bộ charm/hạt đã chọn để phối lại từ đầu?')) {
+        slots = new Array(totalSlots).fill(null);
+        refreshAll();
+      }
     });
   }
 
@@ -202,7 +302,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (slots[i] === null) {
           if (charIndex < text.length) {
             const char = text[charIndex];
-            const charImage = `../assets/img/products/letter_${char}.png`;
+            let charImage = '';
+            if (/^[0-9]$/.test(char)) {
+              charImage = `../assets/img/custom/italian/charm_number_${char}.png`;
+            } else if (/^[A-R,U-Z]$/.test(char)) {
+              charImage = `../assets/img/custom/italian/charm_letter_${char.toLowerCase()}.png`;
+            } else {
+              charImage = `../assets/img/products/letter_${char}.png`;
+            }
             slots[i] = {
               name: `${font} - ${char}`,
               price: price,
@@ -304,6 +411,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (piece) {
         if (piece.image) {
           slot.style.background = `url('${piece.image}') center/cover no-repeat, ${piece.color || pieceColor(piece.name)}`;
+        } else if ((piece.name || '').toLowerCase().includes('vàng')) {
+          slot.classList.add('cz-plain-gold');
+        } else if ((piece.name || '').toLowerCase().includes('trơn') || (piece.name || '').toLowerCase().includes('bạc')) {
+          slot.classList.add('cz-plain-silver');
         } else {
           slot.style.background = piece.color || pieceColor(piece.name);
           slot.textContent = piece.name.charAt(0);
@@ -365,9 +476,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const photo = document.createElement('div');
       photo.className = 'cz-lib-strip-photo';
-      photo.style.background = item.image
-        ? `url('${item.image}') center/cover no-repeat, ${item.color || pieceColor(item.name)}`
-        : (item.color || pieceColor(item.name));
+      if (item.image) {
+        photo.style.background = `url('${item.image}') center/cover no-repeat, ${item.color || pieceColor(item.name)}`;
+      } else if ((item.name || '').toLowerCase().includes('vàng')) {
+        photo.classList.add('cz-plain-gold');
+      } else if ((item.name || '').toLowerCase().includes('trơn') || (item.name || '').toLowerCase().includes('bạc')) {
+        photo.classList.add('cz-plain-silver');
+      } else {
+        photo.style.background = item.color || pieceColor(item.name);
+      }
 
       const name = document.createElement('span');
       name.className = 'cz-lib-strip-name';

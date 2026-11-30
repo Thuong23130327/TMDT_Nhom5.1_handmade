@@ -473,12 +473,10 @@ public class AprioriMiningServiceImpl implements AprioriMiningService {
             return null;
         }
 
-        // 4. Tính toán giá Combo ưu đãi (Giảm 10% khi mua cả 2)
+        // 4. Tính tổng giá 2 sản phẩm mua kèm
         BigDecimal priceA = target.getPrice() != null ? target.getPrice() : BigDecimal.ZERO;
         BigDecimal priceB = comboProduct.getPrice() != null ? comboProduct.getPrice() : BigDecimal.ZERO;
         BigDecimal originalTotal = priceA.add(priceB);
-        BigDecimal comboPrice = originalTotal.multiply(BigDecimal.valueOf(0.90)).setScale(0, RoundingMode.HALF_UP);
-        BigDecimal savings = originalTotal.subtract(comboPrice);
 
         ProductDto.ProductResponse comboDto = ProductDto.ProductResponse.builder()
                 .id(comboProduct.getId())
@@ -498,9 +496,9 @@ public class AprioriMiningServiceImpl implements AprioriMiningService {
                 .confidence(finalConfidence)
                 .lift(finalLift)
                 .originalTotal(originalTotal)
-                .comboPrice(comboPrice)
-                .discountPercent(10)
-                .savings(savings)
+                .comboPrice(originalTotal)
+                .discountPercent(0)
+                .savings(BigDecimal.ZERO)
                 .reason(String.format("Luật kết hợp Apriori: Độ tin cậy (Confidence) %.0f%%, Độ nâng (Lift) %.2f lần",
                         finalConfidence * 100, finalLift))
                 .build();

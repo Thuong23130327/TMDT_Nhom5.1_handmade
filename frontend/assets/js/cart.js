@@ -97,7 +97,7 @@ function renderCart(cart, container, summaryEl) {
                     data-product-price="${item.unitPrice}"
                     data-product-img="${imgUrl}"
                     style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-size:12.5px;font-weight:600;color:#7b5144;background:#faf6f4;border:1px solid #d9c5b8;border-radius:6px;cursor:pointer;">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Gợi ý sản phẩm mua kèm
+              Gợi ý sản phẩm mua kèm
             </button>
           </div>
         </div>

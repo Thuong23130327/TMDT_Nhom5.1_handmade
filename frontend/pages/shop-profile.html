@@ -533,7 +533,7 @@
                     <span>•</span>
                     <span><i class="fa-solid fa-box-open"></i> <strong id="shopProductsCount">0</strong> tác phẩm</span>
                     <span>•</span>
-                    <span><i class="fa-solid fa-wand-magic-sparkles"></i> <strong id="shopCustomOrdersCount">80</strong>+ đơn Custom</span>
+                    <span><strong id="shopCustomOrdersCount">80</strong>+ đơn Custom</span>
                     <span>•</span>
                     <span><i class="fa-solid fa-calendar-check"></i> Thành viên từ <span id="shopJoinedYear">2023</span></span>
                 </div>
@@ -557,7 +557,7 @@
         <section class="shop-custom-banner" id="shopCustomBanner">
             <div class="shop-custom-banner-text">
                 <h3 id="customBannerTitle">
-                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-gold);"></i> Bạn muốn thiết kế tác phẩm mang dấu ấn riêng?
+                    Bạn muốn thiết kế tác phẩm mang dấu ấn riêng?
                 </h3>
                 <p id="customBannerDesc">
                     Xưởng cung cấp nguyên liệu và mẫu charm độc quyền. Bạn có thể tự do phối charm, hạt chữ và kích thước theo sở thích cá nhân.
@@ -965,7 +965,7 @@
 
                 container.innerHTML = list.map(p => {
                     const customBadge = p.isCustomizable
-                        ? `<span class="badge-custom"><i class="fa-solid fa-wand-magic-sparkles"></i> Custom</span>`
+                        ? `<span class="badge-custom">Custom</span>`
                         : '';
                     const oldPriceHtml = p.oldPrice && p.oldPrice > p.price
                         ? `<span class="product-card-old-price">${formatVND(p.oldPrice)}</span>`

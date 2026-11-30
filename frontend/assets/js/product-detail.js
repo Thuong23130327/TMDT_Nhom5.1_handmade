@@ -138,9 +138,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
+    const nameLower = (p.name || '').toLowerCase();
+    const catLower = (p.typeLabel || p.categoryName || '').toLowerCase();
+    const isExcludedType = /lắc chân|dây chuyền|vòng bụng|bắp|armlet|điện thoại|gấu|thú bông|hoa|kẹp tóc|chỉ đỏ|dây da/.test(nameLower);
+    const isEligibleBracelet = Boolean(p.isCustomizable) && !isExcludedType && (nameLower.includes('vòng tay') || catLower.includes('vòng tay'));
+
     // Mô tả (đồng bộ với trạng thái cho phép Custom)
     let displayDesc = p.desc || '';
-    if (!p.isCustomizable && /custom|tùy biến/i.test(displayDesc)) {
+    if (!isEligibleBracelet && /custom|tùy biến/i.test(displayDesc)) {
       displayDesc = displayDesc
         .replace(/,?\s*có thể custom[^.]*\.?/gi, '.')
         .replace(/\s*\.\s*$/, '.');
@@ -328,12 +333,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    // Nút Customizer 2D (Chỉ hiện khi sản phẩm hỗ trợ tùy biến)
+    // Nút Customizer 2D (Chỉ hiện với Vòng tay hạt tròn hoặc Vòng tay Charm Ý)
     const customCtaEl = document.getElementById('pdCustomCta');
     if (customCtaEl) {
-      if (p.isCustomizable) {
+      if (isEligibleBracelet) {
+        const isBeaded = /hạt|gỗ|ngọc trai|đá|thạch anh/i.test(p.name || '');
+        const styleParam = isBeaded ? 'beaded' : 'italian';
         customCtaEl.style.display = '';
-        customCtaEl.href = `customizer.html?id=${p.id}&type=${p.type}`;
+        customCtaEl.href = `customizer.html?id=${p.id}&type=bracelet&style=${styleParam}`;
         const titleSpan = document.getElementById('pdCustomCtaTitle');
         if (titleSpan) titleSpan.textContent = `Tùy biến (Custom) ${p.name}`;
       } else {
@@ -426,7 +433,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (typeof AURA_PRODUCTS !== 'undefined') {
       const combo = AURA_PRODUCTS.find(p => p.id !== id && (p.type === 'charm' || p.price < currentProduct.price)) || AURA_PRODUCTS[1];
       const origTotal = currentProduct.price + combo.price;
-      const comboPrice = Math.round(origTotal * 0.90);
       renderAprioriCombo({
         comboProduct: {
           id: combo.id,
@@ -436,9 +442,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           artisanName: combo.shop || "Anna Nguyễn"
         },
         originalTotal: origTotal,
-        comboPrice: comboPrice,
-        savings: origTotal - comboPrice,
-        reason: "Nhiều khách hàng thường chọn mua kèm hai sản phẩm này để tiết kiệm 10%."
+        comboPrice: origTotal,
+        savings: 0,
+        reason: "Nhiều khách hàng thường chọn mua kèm hai sản phẩm này cùng nhau."
       });
     }
   }
@@ -448,8 +454,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const mainEl = document.getElementById('aprioriMainItem');
     const comboEl = document.getElementById('aprioriComboItem');
     const comboPriceEl = document.getElementById('aprioriComboPrice');
-    const oldPriceEl = document.getElementById('aprioriOldPrice');
-    const saveBadgeEl = document.getElementById('aprioriSaveBadge');
     const explainEl = document.getElementById('aprioriRuleExplain');
     const btnAdd = document.getElementById('btnAddComboToCart');
 
@@ -477,9 +481,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
     `;
 
-    if (comboPriceEl) comboPriceEl.textContent = formatVND(data.comboPrice);
-    if (oldPriceEl) oldPriceEl.textContent = formatVND(data.originalTotal);
-    if (saveBadgeEl) saveBadgeEl.textContent = `Tiết kiệm ${formatVND(data.savings)}`;
+    const totalBoth = data.originalTotal || (currentProduct.price + combo.price);
+    if (comboPriceEl) comboPriceEl.textContent = formatVND(totalBoth);
     if (explainEl) {
       const rawReason = data.reason || "";
       if (/apriori|confidence|lift/i.test(rawReason)) {
@@ -592,7 +595,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           const topItem = items[0] || currentProduct;
           content.innerHTML = `
             <div class="ai-modal-intro">
-              <div class="ai-modal-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Recommendation System</div>
+              <div class="ai-modal-badge">Sản phẩm tương tự</div>
               <h4>Công thức tính độ tương đồng góc Cosine</h4>
               <div class="ai-formula-box" style="margin:12px 0;">
                 <div class="ai-formula-math" style="padding:12px;background:#fff;border-radius:8px;font-size:1.05rem;font-weight:600;color:#6c35de;border:1px solid #ebdcd3;">

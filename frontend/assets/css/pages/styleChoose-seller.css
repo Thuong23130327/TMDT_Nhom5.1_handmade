@@ -26,11 +26,65 @@
 
 .request-summary {
   background: var(--color-white);
-  padding: 20px;
+  padding: 22px 24px;
   border-radius: var(--radius-md);
-  border-left: 5px solid var(--color-primary);
+  border: 1px solid #ebdcd3;
   box-shadow: var(--shadow-card);
-  margin-bottom: 30px;
+  margin-bottom: 28px;
+}
+
+.req-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed #e5ddd7;
+}
+
+.req-summary-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.req-ref-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #e5ddd7;
+  flex-shrink: 0;
+  background: #faf6f4;
+}
+
+.req-detail-grid {
+  flex: 1;
+  min-width: 240px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 18px;
+}
+
+.req-detail-item {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.req-detail-item strong {
+  color: #6b5e5c;
+  font-weight: 700;
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.req-detail-full {
+  grid-column: 1 / -1;
 }
 
 .request-summary h2 {

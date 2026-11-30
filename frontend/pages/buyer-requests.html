@@ -391,25 +391,30 @@
             btnGroup.style.display = 'flex';
             btnGroup.style.gap = '8px';
 
+            const qCount = window.AuraCraftCustom.listQuotes(request.id).length;
             const chooseBtn = document.createElement('button');
             chooseBtn.type = 'button';
-            chooseBtn.className = 'btn btn-outline';
+            chooseBtn.className = isArtisanView ? 'btn btn-outline' : 'btn btn-primary';
             chooseBtn.style.fontSize = '13px';
             chooseBtn.style.padding = '6px 12px';
-            chooseBtn.textContent = 'Chọn thợ';
+            chooseBtn.style.whiteSpace = 'nowrap';
+            chooseBtn.textContent = qCount > 0 ? `Xem báo giá (${qCount})` : 'Xem báo giá';
             chooseBtn.addEventListener('click', () => {
                 window.location.href = `choose-seller.html?requestId=${encodeURIComponent(request.id)}`;
             });
 
-            const quoteButton = document.createElement('button');
-            quoteButton.type = 'button';
-            quoteButton.className = 'btn btn-primary';
-            quoteButton.style.fontSize = '13px';
-            quoteButton.style.padding = '6px 12px';
-            quoteButton.textContent = 'Báo giá';
-            quoteButton.addEventListener('click', () => openQuoteModal(request.id, request.productType));
-
-            btnGroup.append(chooseBtn, quoteButton);
+            btnGroup.append(chooseBtn);
+            if (isArtisanView) {
+                const quoteButton = document.createElement('button');
+                quoteButton.type = 'button';
+                quoteButton.className = 'btn btn-primary';
+                quoteButton.style.fontSize = '13px';
+                quoteButton.style.padding = '6px 12px';
+                quoteButton.style.whiteSpace = 'nowrap';
+                quoteButton.textContent = 'Báo giá';
+                quoteButton.addEventListener('click', () => openQuoteModal(request.id, request.productType));
+                btnGroup.append(quoteButton);
+            }
             footer.append(price, btnGroup);
 
             card.append(body, footer);
@@ -417,22 +422,53 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        renderCustomRequests();
-
-        // Tự điền thông tin thợ nếu đang đăng nhập
-        if (window.AuraCraft && window.AuraCraft.isLoggedIn()) {
-            const user = window.AuraCraft.getCurrentUser();
-            if (user) {
-                const sName = document.getElementById('sellerName');
-                const sEmail = document.getElementById('sellerEmail');
-                if (sName && !sName.value) sName.value = user.fullName || '';
-                if (sEmail && !sEmail.value) sEmail.value = user.email || '';
-            }
+    function fillArtisanQuoteIdentity() {
+        const sName = document.getElementById('sellerName');
+        const sEmail = document.getElementById('sellerEmail');
+        const user = (window.AuraCraft && window.AuraCraft.isLoggedIn()) ? window.AuraCraft.getCurrentUser() : null;
+        const role = (user?.role || '').toUpperCase();
+        if (user && (role.includes('ARTISAN') || role.includes('ADMIN'))) {
+            if (sName) sName.value = user.fullName || '';
+            if (sEmail) sEmail.value = user.email || '';
+        } else {
+            if (sName) sName.value = '';
+            if (sEmail) sEmail.value = '';
         }
+    }
+
+    const loggedUser = (window.AuraCraft && window.AuraCraft.isLoggedIn()) ? window.AuraCraft.getCurrentUser() : null;
+    const isArtisanView = Boolean(loggedUser && /ARTISAN|ADMIN/i.test(loggedUser.role || ''));
+
+    function applyMarketPov() {
+        const sidebar = document.querySelector('.seller-sidebar');
+        if (sidebar) sidebar.style.display = isArtisanView ? '' : 'none';
+        document.querySelectorAll('.request-card[data-req-id]').forEach(card => {
+            const quoteBtn = card.querySelector('.btn-primary');
+            const viewBtn = card.querySelector('.btn-outline');
+            if (!isArtisanView) {
+                if (quoteBtn) quoteBtn.style.display = 'none';
+                if (viewBtn) {
+                    viewBtn.className = 'btn btn-primary';
+                    viewBtn.textContent = 'Xem báo giá';
+                    viewBtn.style.whiteSpace = 'nowrap';
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        applyMarketPov();
+        renderCustomRequests();
+        fillArtisanQuoteIdentity();
     });
 
     function openQuoteModal(reqId, reqName) {
+        const user = (window.AuraCraft && window.AuraCraft.isLoggedIn()) ? window.AuraCraft.getCurrentUser() : null;
+        const role = (user?.role || '').toUpperCase();
+        if (user && !role.includes('ARTISAN') && !role.includes('ADMIN')) {
+            alert('Chỉ tài khoản Thợ thủ công / Nghệ nhân mới có thể gửi báo giá! Vui lòng đăng nhập tài khoản Thợ (ví dụ: anna@auracraft.vn) để báo giá.');
+            return;
+        }
         const storedRequest = window.AuraCraftCustom.getRequest(reqId)
             || window.AuraCraftCustom.listRequests().find(request => request.sourceId === reqId);
         currentReqId = storedRequest ? storedRequest.id : reqId;
@@ -452,6 +488,7 @@
             currentReqId = legacyRequest.id;
         }
         document.getElementById('modalReqName').innerText = reqName;
+        fillArtisanQuoteIdentity();
 
         closeDetailModal();
         quoteModal.classList.add('active');

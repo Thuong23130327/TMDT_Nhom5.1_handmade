@@ -298,7 +298,7 @@ window.AuraCraftAI = (function () {
 
     content.innerHTML = `
       <div class="ai-modal-intro">
-        <div class="ai-modal-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Recommendation System</div>
+        <div class="ai-modal-badge">Sản phẩm tương tự</div>
         <h4>Công thức tính độ tương đồng góc Cosine</h4>
         <div class="ai-formula-box">
           <div class="ai-formula-math" style="padding:12px;background:#fff;border-radius:8px;font-size:1.15rem;font-weight:600;color:#6c35de;letter-spacing:0.5px;">

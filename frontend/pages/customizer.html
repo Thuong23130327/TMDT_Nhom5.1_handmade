@@ -43,6 +43,7 @@
           <div class="cz-size-selector card">
             <label for="czSlotSize">Kích thước vòng:</label>
             <select id="czSlotSize" class="form-control">
+              <option value="10">10 vị trí (Thanh mảnh)</option>
               <option value="14" selected>14 vị trí (Cơ bản)</option>
               <option value="16">16 vị trí (Lớn)</option>
               <option value="18">18 vị trí (Rất lớn)</option>
@@ -50,7 +51,7 @@
             </select>
           </div>
 
-          <div class="cz-text-autofill card">
+          <div class="cz-text-autofill card" id="czTextAutofill">
             <label>Xếp chữ tự động:</label>
             <div class="cz-text-inputs">
               <input type="text" id="czTextInput" placeholder="Nhập tên (Vd: THUONG)" class="form-control cz-uppercase">
@@ -63,7 +64,12 @@
           </div>
         </div>
 
-        <p class="cz-slot-counter" id="czSlotCounter"></p>
+        <div class="cz-slot-bar">
+          <p class="cz-slot-counter" id="czSlotCounter"></p>
+          <button type="button" class="cz-clear-btn" id="czClearAllBtn">
+            <i class="fa-solid fa-rotate-left"></i> Xóa tất cả
+          </button>
+        </div>
 
         <div class="cz-strip" id="czStrip"></div>
 
@@ -90,14 +96,12 @@
             </div>
           </div>
           <div class="cz-price-actions">
-            <button type="button" class="btn btn-outline" id="czPreviewCanvasBtn"
-              style="border-color: #425B9A; color: #425B9A;">
+            <button type="button" class="btn btn-outline cz-preview-btn" id="czPreviewCanvasBtn">
               <i class="fa-regular fa-eye"></i> Xem cả vòng thực tế
             </button>
             <button type="button" class="btn btn-outline cz-save-btn" id="czSaveDesignBtn">Lưu thiết kế</button>
             <button type="button" class="btn btn-primary cz-request-btn" id="czSendShopBtn">Thanh toán ngay</button>
-            <a href="product-detail.html" class="cz-cancel-link" id="czCancelLink">Không muốn custom nữa? Quay lại sản
-              phẩm</a>
+            <a href="product-detail.html" class="cz-cancel-link" id="czCancelLink">Không muốn custom nữa? Quay lại cửa hàng</a>
           </div>
         </div>
       </section>
@@ -146,11 +150,24 @@
   </div>
 
   <script src="../assets/js/products-data.js"></script>
+  <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/customizer.js"></script>
   <script>
-        fetch('../components/header.html').then(response => response.text()).then(data => { let html = data.replace(/href="index\.html"/g, 'href="../index.html"'); document.getElementById('header-placeholder').innerHTML = html; }).catch(error => console.error('Error loading head    ror));
+    fetch('../components/header.html')
+      .then(response => response.text())
+      .then(data => {
+        const html = data.replace(/href="index\.html"/g, 'href="../index.html"');
+        document.getElementById('header-placeholder').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading header:', error));
 
-        fetch('../components/footer.html').then(response => response.text()).then(data => { let html = data.replace(/href="index\.html"/g, 'href="../index.html"'); document.getElementById('footer-placeholder').innerHTML = html; }).catch(error => console.error('Error loading foo', e
+    fetch('../components/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        const html = data.replace(/href="index\.html"/g, 'href="../index.html"');
+        document.getElementById('footer-placeholder').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading footer:', error));
   </script>
   <script src="../assets/js/popup.js"></script>
 </body>

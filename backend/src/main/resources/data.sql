@@ -53,7 +53,11 @@ VALUES
 (17, 3, 2, 'Gấu bông len móc thỏ tai dài pastel', 'Thú bông đan móc thủ công bằng len milk cotton mềm mịn an toàn cho da, quà tặng sinh nhật.', 250000.00, 290000.00, 20, 'Kem sữa', 'assets/img/products/crochet_bunny.jpg', 'ACTIVE', 1, '2026-10-18 09:00:00'),
 (18, 3, 2, 'Móc khóa gấu bông len mini dễ thương', 'Móc khóa thú len móc tay hình gấu nhỏ xinh treo balo, túi xách, quà tặng bạn thân.', 75000.00, 95000.00, 45, 'Nâu sữa', 'assets/img/products/crochet_bear.jpg', 'ACTIVE', 0, '2026-10-19 10:00:00'),
 (19, 3, 2, 'Bó hoa len hướng dương móc tay', 'Hoa hướng dương đan móc len thủ công bền đẹp mãi mãi, gói giấy kraft vintage tặng người thương.', 185000.00, 220000.00, 18, 'Vàng nâu', 'assets/img/products/crochet_sunflower.jpg', 'ACTIVE', 1, '2026-10-20 11:00:00'),
-(20, 3, 4, 'Kẹp tóc hoa len móc pastel handmade', 'Bộ kẹp tóc hoa cúc đan len nhiều màu pastel nhẹ nhàng phong cách Hàn Quốc.', 65000.00, 80000.00, 60, 'Hồng pastel', 'assets/img/products/crochet_sunflower.jpg', 'ACTIVE', 0, '2026-10-21 12:00:00');
+(20, 3, 4, 'Kẹp tóc hoa len móc pastel handmade', 'Bộ kẹp tóc hoa cúc đan len nhiều màu pastel nhẹ nhàng phong cách Hàn Quốc.', 65000.00, 80000.00, 60, 'Hồng pastel', 'assets/img/products/crochet_sunflower.jpg', 'ACTIVE', 0, '2026-10-21 12:00:00'),
+(21, 2, 1, 'Vòng tay Charm Ý S925 "ANH YÊU" & Cung Cự Giải (14 mắt)', 'Vòng tay Charm Ý S925 thép không gỉ cao cấp phối sẵn 14 mắt charm độc bản: Hoa cúc, Trái tim đỏ, 2 mắt vàng 18K, dãy số 0-1-2, Cung Cự Giải và bộ chữ vàng ANHYEU. Có thể mua ngay hoặc Custom đổi charm trực tiếp trên phôi.', 389000.00, 440000.00, 25, 'Bạc Vàng S925', 'assets/img/products/italian_bracelet_anhyeu.jpg', 'ACTIVE', 1, '2026-11-30 12:00:00'),
+(22, 3, 1, 'Vòng tay Charm Ý S925 "BEACH" & Đại Dương (14 mắt)', 'Phôi vòng Charm Ý S925 chủ đề biển xanh mùa hè gồm 14 mắt: Hoàng hôn biển, Dù biển pastel, bộ chữ vàng BEACH, Sao biển, Đảo dừa và Cá đuối đại dương. Mua ngay hoặc Custom đổi vài charm tùy thích.', 497000.00, 550000.00, 20, 'Bạc Biển S925', 'assets/img/products/italian_bracelet_beach.jpg', 'ACTIVE', 1, '2026-11-30 12:10:00'),
+(23, 2, 1, 'Vòng tay Charm Ý S925 Cung Hoàng Đạo & "LOVE" (14 mắt)', 'Phôi vòng Charm Ý S925 phong cách chiêm tinh gồm 14 mắt: Trăng sao, Bướm xanh, các cung hoàng đạo, chữ vàng LOVE và Trái tim đỏ. Có thể mua ngay hoặc Custom đổi cung hoàng đạo/chữ cái.', 398000.00, 450000.00, 22, 'Bạc Trắng S925', 'assets/img/products/italian_bracelet_zodiac_love.jpg', 'ACTIVE', 1, '2026-11-30 12:20:00'),
+(24, 2, 1, 'Vòng tay Hạt Đá Phong Thủy Ngọc Bích & Hổ Phách (14 hạt)', 'Vòng tay hạt đá tự nhiên phối sẵn 14 viên đối xứng: Ngọc Bích Xanh, Aquamarine, Ngọc Trai và Hổ Phách vàng. Có thể mua ngay hoặc bấm Custom đổi vài viên đá hợp mệnh.', 454000.00, 510000.00, 18, 'Xanh Ngọc Bích', 'assets/img/products/beaded_jade_amber.jpg', 'ACTIVE', 1, '2026-11-30 12:30:00');
 
 UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bunny.jpg' WHERE id = 17 AND thumbnail_url LIKE '%bracelet%';
 UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bear.jpg' WHERE id = 18 AND thumbnail_url LIKE '%phoneStrap%';
@@ -61,6 +65,8 @@ UPDATE products SET thumbnail_url = 'assets/img/products/crochet_sunflower.jpg' 
 UPDATE products SET thumbnail_url = 'assets/img/products/crochet_sunflower.jpg' WHERE id = 20 AND thumbnail_url LIKE '%belly%';
 UPDATE products SET thumbnail_url = 'assets/img/products/crochet_bear.jpg' WHERE name LIKE '%Gấu%' AND (thumbnail_url LIKE '%bracelet%' OR thumbnail_url LIKE '%bear-sample%');
 UPDATE products SET description = 'Gấu bông len cotton móc tay 100% mềm mịn, đường móc tỉ mỉ, an toàn cho da, thích hợp làm quà tặng.' WHERE name LIKE '%Gấu Bông Len Móc%' AND is_customizable = 0;
+UPDATE products SET is_customizable = 0 WHERE id NOT IN (1, 16, 21, 22, 23, 24) AND name NOT LIKE '%Charm Ý%';
+UPDATE products SET is_customizable = 1 WHERE id IN (1, 16, 21, 22, 23, 24) OR name LIKE '%Charm Ý%';
 
 -- 4. BẢNG ĐƠN HÀNG MẪU (22 ĐƠN HÀNG TRẢI ĐỀU THÁNG 10 & THÁNG 11 PHỤC VỤ BIỂU ĐỒ & APRIORI)
 INSERT IGNORE INTO orders (id, order_code, buyer_id, total_amount, recipient_name, recipient_phone, shipping_address, payment_method, payment_status, status, created_at)
