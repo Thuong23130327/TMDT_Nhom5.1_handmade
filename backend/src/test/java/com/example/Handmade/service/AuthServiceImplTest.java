@@ -46,32 +46,31 @@ class AuthServiceImplTest {
     private AuthServiceImpl authService;
 
     @Test
-    void registerHashesPasswordAndIssuesCustomerTokens() {
+    void registerHashesPasswordAndSendsVerificationOtp() {
         RegisterRequest request = new RegisterRequest();
         request.setUsername("handmade_user");
         request.setEmail("user@example.com");
         request.setPassword("StrongPass1!");
         request.setFullName("Handmade User");
         request.setPhone("0912345678");
+        when(userRepository.findByEmailIgnoreCase(request.getEmail())).thenReturn(Optional.empty());
         when(userRepository.existsByUsernameIgnoreCase(request.getUsername())).thenReturn(false);
-        when(userRepository.existsByEmailIgnoreCase(request.getEmail())).thenReturn(false);
-        when(passwordEncoder.encode(request.getPassword())).thenReturn("bcrypt-hash");
+        when(passwordEncoder.encode(anyString())).thenReturn("bcrypt-hash");
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
             User user = invocation.getArgument(0);
             user.setId(7L);
             return user;
         });
-        when(tokenProvider.createAccessToken(any(User.class))).thenReturn("access-token");
-        when(tokenProvider.createRefreshToken(any(User.class))).thenReturn("refresh-token");
 
         AuthenticationResponse response = authService.register(request);
 
         assertEquals("ROLE_BUYER", response.getUserSummary().getRole());
+        assertEquals(true, response.isRequiresEmailVerification());
         org.mockito.ArgumentCaptor<User> savedUser = forClass(User.class);
         verify(userRepository).save(savedUser.capture());
         assertEquals("bcrypt-hash", savedUser.getValue().getPassword());
         assertEquals(User.Role.ROLE_BUYER, savedUser.getValue().getRole());
-        verify(refreshTokenRepository).save(any());
+        assertEquals(User.UserStatus.PENDING, savedUser.getValue().getStatus());
     }
 
     @Test
