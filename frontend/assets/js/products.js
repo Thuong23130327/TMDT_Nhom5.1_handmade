@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <h3 style="color: #2b1f1d; margin-bottom: 6px;">Không tìm thấy tác phẩm phù hợp</h3>
                     <p style="color: #776c69; margin: 0 0 16px; font-size: 0.9rem;">Vui lòng thử chọn lại loại sản phẩm, khoảng giá hoặc thương hiệu.</p>
                     <button type="button" class="btn btn-outline" id="btn-reset-empty" style="padding: 8px 18px; border-radius: 8px; cursor: pointer; border: 1px solid #425B9A; color: #425B9A; font-weight: 600;">
-                        <i class="fa-solid fa-rotate-left"></i> Đặt lại toàn bộ bộ lọc
+                        Đặt lại toàn bộ bộ lọc
                     </button>
                 </div>
             `;
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 : '';
 
             const customBadge = p.isCustomizable
-                ? `<span class="badge-custom"><i class="fa-solid fa-wand-magic-sparkles"></i> Custom</span>`
+                ? `<span class="badge-custom">Custom</span>`
                 : '';
 
             card.innerHTML = `

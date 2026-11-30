@@ -19,6 +19,19 @@
 }
 
 .cz-wrap{padding-bottom:70px;}
+.cz-wrap > .cz-grid > .card,
+.cz-canvas-panel.card,
+.cz-price.card{
+  background: var(--color-white);
+  border: 1px solid #ebdcd3;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.cz-wrap .btn-outline:hover{
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: #ffffff;
+}
 .cz-headbar{
   display:flex;justify-content:space-between;align-items:flex-end;
   padding-top:32px;padding-bottom:24px;flex-wrap:wrap;gap:16px;
@@ -69,10 +82,20 @@
 }
 .cz-price-cost{flex:1;min-width:0;}
 .cz-price-actions{
-  flex:0 0 240px;
+  flex:0 0 265px;
   display:flex;
   flex-direction:column;
   gap:10px;
+}
+.cz-price-actions .btn{
+  width:100%;
+  padding:11px 18px;
+  font-size:.98rem;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
 }
 @media (max-width:640px){
   .cz-price-body{flex-direction:column;}
@@ -86,12 +109,44 @@
 }
 .cz-library-inline h3{font-size:1.05rem;margin-bottom:14px;}
 
-.cz-slot-counter{
-  font-size:.85rem;
-  color:var(--color-text-muted);
+.cz-slot-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
   margin-bottom:12px;
 }
+.cz-slot-counter{
+  font-size:.88rem;
+  color:var(--color-text-muted);
+  margin:0;
+}
 .cz-slot-counter strong{color:var(--color-primary);}
+.cz-clear-btn{
+  background:#fff;
+  border:1px solid #d9c5b8;
+  color:#7b5144;
+  font-size:.82rem;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:background-color .2s, color .2s, border-color .2s;
+}
+.cz-clear-btn:hover{
+  background:#fdf2f0;
+  border-color:var(--color-danger);
+  color:var(--color-danger);
+}
+.cz-plain-silver{
+  background:linear-gradient(180deg, #eff2f5 0%, #c8cfd7 45%, #dfe4ea 80%, #b5bdc7 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8), inset 0 -2px 3px rgba(0,0,0,.15);
+}
+.cz-plain-gold{
+  background:linear-gradient(180deg, #fbf0ba 0%, #dfb84c 48%, #f2d97d 82%, #b98f24 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8), inset 0 -2px 3px rgba(0,0,0,.18);
+}
 
 .cz-strip{
   display:flex;

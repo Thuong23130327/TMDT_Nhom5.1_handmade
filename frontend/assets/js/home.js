@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     latestContainer.innerHTML = latestList.map(p => `
       <div class="home-product-card" onclick="window.location.href='pages/product-detail.html?id=${p.id}'">
         <div class="home-card-thumb-wrap">
-          <span class="card-badge badge-new"><i class="fa-solid fa-sparkles"></i> Mới</span>
+          <span class="card-badge badge-new">Mới</span>
           <img src="${resolveImg(p.image)}" alt="${p.name}" onerror="this.src='https://placehold.co/300x220/f5ece8/7b5144?text=AuraCraft'">
         </div>
         <div class="home-card-body">

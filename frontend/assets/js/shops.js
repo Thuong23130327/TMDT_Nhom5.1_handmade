@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             customOrdersCount: 92,
             joinedYear: 2023,
             topProductImages: [
+                "../assets/img/products/italian_bracelet_anhyeu.jpg",
                 "../assets/img/products/bracelet_01.jpg",
                 "../assets/img/products/bracelet_02.jpg"
             ]
@@ -396,7 +397,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                                 <span>•</span>
                                 <span><i class="fa-solid fa-box-open"></i> ${shop.productCount || 3} tác phẩm</span>
                                 <span>•</span>
-                                <span><i class="fa-solid fa-wand-magic-sparkles"></i> ${shop.customOrdersCount || 50}+ đơn Custom</span>
+                                <span>${shop.customOrdersCount || 50}+ đơn Custom</span>
                             </div>
                         </div>
                     </div>
