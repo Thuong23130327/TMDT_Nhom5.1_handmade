@@ -28,7 +28,7 @@
                 <a href="chat-seller.html"><i class="bi bi-chat-dots-fill"></i> Tin nhắn <span class="noti-count">2</span></a>
                 <a href="order-management.html"><i class="bi bi-card-list"></i> Quản lý Đơn hàng</a>
                 <a href="buyer-requests.html"><i class="bi bi-shop"></i> Chợ Custom & Báo giá</a>
-                <a href="#"><i class="bi bi-gear-fill"></i> Cài đặt</a>
+                <a href="profile-info.html"><i class="bi bi-gear-fill"></i> Cài đặt</a>
             </nav>
         </aside>
 
@@ -156,6 +156,9 @@
 
         fetch('../components/footer.html').then(response => response.text()).then(data => { let html = data.replace(/href="index\.html"/g, 'href="../index.html"'); document.getElementById('footer-placeholder').innerHTML = html; }).catch(error => console.error('Error loading footer:', error));
     </script>
+<script src="../assets/js/products-data.js"></script>
+<script src="../assets/js/seller-common.js"></script>
+<script src="../assets/js/seller-products.js"></script>
 <script src="../assets/js/popup.js"></script>
 </body>
 </html>

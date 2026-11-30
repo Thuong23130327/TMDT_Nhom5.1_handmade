@@ -14,6 +14,9 @@ public class AuthenticationResponse {
     @Builder.Default
     private final String tokenType = "Bearer";
 
+    @Builder.Default
+    private final boolean requiresEmailVerification = false;
+
     private final UserSummary userSummary;
 
     @Getter

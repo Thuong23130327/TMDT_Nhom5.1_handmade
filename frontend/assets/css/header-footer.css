@@ -1,3 +1,7 @@
+#header-placeholder {
+    min-height: 76px;
+}
+
 .site-header {
     background-color: var(--primary-brown);
     padding: 12px 0;

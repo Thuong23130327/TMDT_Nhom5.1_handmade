@@ -22,12 +22,39 @@ public class AuthController {
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<AuthenticationResponse> register(@Valid @RequestBody RegisterRequest request) {
-        return ApiResponse.ok("Đăng ký tài khoản thành công", authService.register(request));
+        return ApiResponse.ok("Mã OTP xác thực đã được gửi tới email của bạn", authService.register(request));
+    }
+
+    @PostMapping("/verify-register-otp")
+    public ApiResponse<AuthenticationResponse> verifyRegisterOtp(@Valid @RequestBody VerifyOtpRequest request) {
+        return ApiResponse.ok("Xác thực email thành công! Tài khoản đã được kích hoạt",
+                authService.verifyRegistrationOtp(request));
+    }
+
+    @PostMapping("/resend-register-otp")
+    public ApiResponse<MessageResponse> resendRegisterOtp(@Valid @RequestBody ForgotPasswordRequest request) {
+        authService.resendRegistrationOtp(request);
+        return ApiResponse.ok("Mã OTP mới đã được gửi về email của bạn",
+                new MessageResponse("Mã OTP mới đã được gửi về email của bạn"));
     }
 
     @PostMapping("/login")
     public ApiResponse<AuthenticationResponse> login(@Valid @RequestBody LoginRequest request) {
         return ApiResponse.ok("Đăng nhập thành công", authService.login(request));
+    }
+
+    @GetMapping("/google-config")
+    public ApiResponse<java.util.Map<String, Object>> getGoogleConfig() {
+        String clientId = authService.getGoogleClientId();
+        java.util.Map<String, Object> config = new java.util.HashMap<>();
+        config.put("clientId", clientId);
+        config.put("configured", clientId != null && !clientId.isEmpty());
+        return ApiResponse.ok("Lấy cấu hình Google Sign-In thành công", config);
+    }
+
+    @PostMapping("/google")
+    public ApiResponse<AuthenticationResponse> googleLogin(@RequestBody GoogleLoginRequest request) {
+        return ApiResponse.ok("Đăng nhập bằng Google thành công", authService.googleLogin(request));
     }
 
     @PostMapping("/forgot-password")

@@ -554,9 +554,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       card.innerHTML = `
         <div class="ai-card-thumb-wrap">
-          <span class="ai-cosine-badge">
-            <i class="fa-solid fa-brain"></i> AI Match: ${item.matchPercent || 85}%
-          </span>
           <img src="${imgUrl}" alt="${item.name}" onerror="this.src='../assets/img/products/bracelet_02.jpg'">
         </div>
         <div class="ai-card-body">
@@ -565,9 +562,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             <span class="ai-card-rating">★ 4.9</span>
           </div>
           <h3 class="ai-card-title">${item.name}</h3>
-          <div class="ai-card-reasons">
-            ${reasonsHtml}
-          </div>
           <div class="ai-card-price-row">
             <div>
               <span class="ai-card-price">${formatVND(item.price)}</span>

@@ -35,7 +35,7 @@ function logout() {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${getToken()}` },
       body: JSON.stringify({ refreshToken: token })
-    }).catch(() => {});
+    }).catch(() => { });
   }
   localStorage.removeItem("auracraft_token");
   localStorage.removeItem("auracraft_refresh");
@@ -266,11 +266,132 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Form dang ky
+  // Dang nhap bang Google
+  const btnGoogleLogin = document.getElementById("btnGoogleLogin");
+  const googleModal = document.getElementById("googleModalOverlay");
+  const googleModalClose = document.getElementById("googleModalClose");
+  const googleCustomForm = document.getElementById("googleCustomForm");
+
+  async function submitGoogleAuth(payload) {
+    const res = await fetch(`${API_BASE}/auth/google`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.message || "Đăng nhập Google thất bại.");
+    }
+    saveSession(json.result);
+    const user = json.result.userSummary;
+    redirectByRole(user.role);
+  }
+
+  if (btnGoogleLogin) {
+    let googleConfig = { configured: false, clientId: "" };
+    fetch(`${API_BASE}/auth/google-config`)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.result) googleConfig = j.result; })
+      .catch(() => { });
+
+    btnGoogleLogin.addEventListener("click", () => {
+      if (googleConfig.configured && googleConfig.clientId) {
+        const triggerGsi = () => {
+          window.google.accounts.id.initialize({
+            client_id: googleConfig.clientId,
+            callback: async (resp) => {
+              try {
+                await submitGoogleAuth({ idToken: resp.credential });
+              } catch (err) {
+                alert(err.message);
+              }
+            }
+          });
+          window.google.accounts.id.prompt();
+        };
+        if (window.google && window.google.accounts) {
+          triggerGsi();
+        } else {
+          const s = document.createElement("script");
+          s.src = "https://accounts.google.com/gsi/client";
+          s.async = true;
+          s.onload = triggerGsi;
+          s.onerror = () => alert("Không tải được thư viện Google Sign-In.");
+          document.head.appendChild(s);
+        }
+        return;
+      }
+      if (googleModal) googleModal.hidden = false;
+    });
+  }
+
+  if (googleModalClose && googleModal) {
+    googleModalClose.addEventListener("click", () => { googleModal.hidden = true; });
+    googleModal.addEventListener("click", (e) => {
+      if (e.target === googleModal) googleModal.hidden = true;
+    });
+  }
+
+  document.querySelectorAll(".google-account-item").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      try {
+        await submitGoogleAuth({
+          email: btn.dataset.email,
+          fullName: btn.dataset.name
+        });
+      } catch (err) {
+        alert(err.message);
+        btn.disabled = false;
+      }
+    });
+  });
+
+  if (googleCustomForm) {
+    googleCustomForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("googleCustomEmail")?.value.trim();
+      const name = document.getElementById("googleCustomName")?.value.trim();
+      if (!email || !isValidEmail(email)) {
+        alert("Vui lòng nhập email Google hợp lệ.");
+        return;
+      }
+      try {
+        await submitGoogleAuth({ email, fullName: name || email.split("@")[0] });
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  }
+
+  // Form dang ky (co gui OTP xac thuc email)
   const registerForm = document.getElementById("registerForm");
+  const registerOtpStep = document.getElementById("registerOtpStep");
+  const registerOtpForm = document.getElementById("registerOtpForm");
   if (registerForm) {
     const accountRole = document.getElementById("accountRole");
     const artisanFields = document.getElementById("artisanFields");
+    let pendingRegisterEmail = "";
+    let regResendTimer = null;
+
+    function startRegResendTimer() {
+      const btnResend = document.getElementById("btnResendRegisterOtp");
+      if (!btnResend) return;
+      let sec = 60;
+      btnResend.disabled = true;
+      btnResend.textContent = `Gửi lại (${sec}s)`;
+      if (regResendTimer) clearInterval(regResendTimer);
+      regResendTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(regResendTimer);
+          btnResend.disabled = false;
+          btnResend.textContent = "Gửi lại mã OTP";
+        } else {
+          btnResend.textContent = `Gửi lại (${sec}s)`;
+        }
+      }, 1000);
+    }
 
     function updateArtisanFields() {
       if (!accountRole || !artisanFields) return;
@@ -296,6 +417,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const confirmPasswordEl = document.getElementById("confirmPassword");
       const usernameEl = document.getElementById("username");
       const phoneEl = document.getElementById("phone");
+      const introEl = document.getElementById("introduction");
+      const portfolioEl = document.getElementById("portfolio");
       let isValid = true;
 
       if (!fullNameEl.value.trim()) {
@@ -330,9 +453,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!isValid) return;
 
-      const usernameVal = usernameEl && usernameEl.value.trim() 
-        ? usernameEl.value.trim() 
-        : emailEl.value.split("@")[0].replace(/[^a-zA-Z0-9]/g, "").substring(0, 20);
+      const usernameVal = usernameEl && usernameEl.value.trim()
+        ? usernameEl.value.trim()
+        : emailEl.value.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "").substring(0, 16) || ("user" + Date.now().toString().slice(-4));
 
       const payload = {
         username: usernameVal,
@@ -340,10 +463,15 @@ document.addEventListener("DOMContentLoaded", () => {
         password: passwordEl.value,
         fullName: fullNameEl.value.trim(),
         phone: phoneEl ? phoneEl.value.trim() : "",
+        role: accountRole ? accountRole.value : "buyer",
+        introduction: introEl ? introEl.value.trim() : "",
+        portfolioUrl: portfolioEl ? portfolioEl.value.trim() : ""
       };
 
       const btnSubmit = document.getElementById("btnSubmit");
+      const btnSpinner = document.getElementById("btnSpinner");
       if (btnSubmit) btnSubmit.disabled = true;
+      if (btnSpinner) btnSpinner.style.display = "block";
 
       try {
         const res = await fetch(`${API_BASE}/auth/register`, {
@@ -361,15 +489,103 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
+        if (json.result && json.result.requiresEmailVerification && registerOtpStep) {
+          pendingRegisterEmail = emailEl.value.trim();
+          const dispEl = document.getElementById("displayRegisterEmail");
+          if (dispEl) dispEl.textContent = pendingRegisterEmail;
+          registerForm.hidden = true;
+          registerOtpStep.hidden = false;
+          startRegResendTimer();
+          return;
+        }
+
         saveSession(json.result);
         alert("Đăng ký tài khoản thành công!");
-        window.location.href = "../index.html";
+        redirectByRole(json.result.userSummary?.role);
       } catch (err) {
         alert("Không thể kết nối máy chủ. Vui lòng thử lại sau.");
       } finally {
         if (btnSubmit) btnSubmit.disabled = false;
+        if (btnSpinner) btnSpinner.style.display = "none";
       }
     });
+
+    if (registerOtpForm) {
+      registerOtpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const otpInput = document.getElementById("registerOtpCode");
+        const otpGroup = document.getElementById("registerOtpGroup");
+        const otpErr = document.getElementById("registerOtpError");
+        const btnVerify = document.getElementById("btnVerifyRegisterOtp");
+        const spinner = document.getElementById("registerOtpSpinner");
+        const otpVal = (otpInput?.value || "").trim();
+
+        if (!/^\d{6}$/.test(otpVal)) {
+          otpGroup?.classList.add("invalid");
+          if (otpErr) otpErr.textContent = "Mã OTP phải gồm đúng 6 chữ số.";
+          return;
+        }
+        otpGroup?.classList.remove("invalid");
+
+        if (btnVerify) btnVerify.disabled = true;
+        if (spinner) spinner.style.display = "block";
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/verify-register-otp`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: pendingRegisterEmail, otpCode: otpVal })
+          });
+          const json = await res.json();
+          if (!res.ok) {
+            otpGroup?.classList.add("invalid");
+            if (otpErr) otpErr.textContent = json?.message || "Mã OTP không hợp lệ hoặc đã hết hạn.";
+            return;
+          }
+          saveSession(json.result);
+          alert("Xác thực email & đăng ký tài khoản thành công!");
+          redirectByRole(json.result.userSummary?.role);
+        } catch (err) {
+          alert("Không thể kết nối máy chủ.");
+        } finally {
+          if (btnVerify) btnVerify.disabled = false;
+          if (spinner) spinner.style.display = "none";
+        }
+      });
+    }
+
+    const btnResendReg = document.getElementById("btnResendRegisterOtp");
+    if (btnResendReg) {
+      btnResendReg.addEventListener("click", async () => {
+        if (!pendingRegisterEmail) return;
+        btnResendReg.disabled = true;
+        try {
+          const res = await fetch(`${API_BASE}/auth/resend-register-otp`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: pendingRegisterEmail })
+          });
+          const json = await res.json();
+          if (res.ok) {
+            startRegResendTimer();
+          } else {
+            alert(json?.message || "Không thể gửi lại mã OTP.");
+            btnResendReg.disabled = false;
+          }
+        } catch (e) {
+          btnResendReg.disabled = false;
+        }
+      });
+    }
+
+    const btnBackReg = document.getElementById("btnBackToRegister");
+    if (btnBackReg) {
+      btnBackReg.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (registerOtpStep) registerOtpStep.hidden = true;
+        registerForm.hidden = false;
+      });
+    }
   }
 
   // ============================================================

@@ -426,34 +426,44 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('Vui lòng thêm ít nhất một charm vào thiết kế trước khi đặt hàng.');
       return;
     }
-    
-    // Tạo đơn hàng ảo
+
     const total = slots.reduce((sum, p) => sum + (p ? p.price : 0), 0);
+    const placedItems = slots.filter(Boolean);
+    const placedSummary = placedItems.map(p => p.name).join(', ');
+    const styleLabel = braceletStyle === 'beaded' ? 'Vòng Tay Hạt' : 'Vòng Charm Ý';
+    const firstWithImg = placedItems.find(p => p.image);
+    const thumbPath = firstWithImg
+      ? firstWithImg.image.replace(/^\.\.\//, '')
+      : 'assets/img/products/bracelet_01.jpg';
+
     const virtualOrderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
     const orderData = {
         id: virtualOrderId,
-        productType: product ? `Custom: ${product.name}` : `Custom: ${cfg.label}`,
+        productId: product ? product.id : 1,
+        productType: product ? `Custom: ${product.name}` : `Custom: ${styleLabel} (${totalSlots} vị trí)`,
         sellerName: shopName,
         price: total,
+        thumbnailUrl: thumbPath,
+        details: `[${shopName}] ${styleLabel} (${filledCount()}/${totalSlots} vị trí): ${placedSummary}`,
         days: 5,
         paymentStatus: 'unpaid',
         buyerName: 'Khách hàng',
         buyerEmail: 'khachhang@example.com'
     };
-    
-    // Lưu vào AuraCraftCustom DB giả lập
+
+    sessionStorage.setItem("auracraft_pending_custom_order", JSON.stringify(orderData));
+
     try {
         const stateStr = localStorage.getItem("auracraft_custom_workflow");
-        if (stateStr) {
-            const state = JSON.parse(stateStr);
-            state.orders.push(orderData);
-            localStorage.setItem("auracraft_custom_workflow", JSON.stringify(state));
-        }
+        const state = stateStr ? JSON.parse(stateStr) : { orders: [] };
+        state.orders = Array.isArray(state.orders) ? state.orders : [];
+        state.orders.push(orderData);
+        localStorage.setItem("auracraft_custom_workflow", JSON.stringify(state));
     } catch (e) {
         console.error(e);
     }
-    
-    window.location.href = `checkout.html?orderId=${orderData.id}`;
+
+    window.location.href = `checkout.html?orderId=${encodeURIComponent(orderData.id)}&custom=1`;
   });
   sendModalClose.addEventListener('click', () => { window.location.href = backHref; });
 

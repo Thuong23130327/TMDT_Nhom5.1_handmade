@@ -24,13 +24,45 @@ document.addEventListener("DOMContentLoaded", () => {
     if (emailEl && !emailEl.value) emailEl.value = user.email || "";
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const customOrderId = params.get("orderId");
+  let customOrder = null;
+
+  if (customOrderId) {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem("auracraft_pending_custom_order") || "null");
+      if (pending && pending.id === customOrderId) customOrder = pending;
+      if (!customOrder) {
+        const wf = JSON.parse(localStorage.getItem("auracraft_custom_workflow") || "null");
+        if (wf && Array.isArray(wf.orders)) {
+          customOrder = wf.orders.find(o => o.id === customOrderId) || null;
+        }
+      }
+    } catch (e) {}
+  }
+
   let cart = null;
   try {
     const stored = sessionStorage.getItem("auracraft_cart");
     cart = stored ? JSON.parse(stored) : null;
   } catch (e) { }
 
-  if (!cart || !cart.items || cart.items.length === 0) {
+  if (customOrder) {
+    const noteEl = document.getElementById("orderNote");
+    if (noteEl && !noteEl.value && customOrder.details) {
+      noteEl.value = customOrder.details;
+    }
+    window._activeCustomOrder = customOrder;
+    renderOrderSummary({
+      items: [{
+        productName: `${customOrder.productType} (${customOrder.sellerName || 'Xưởng thủ công'})`,
+        quantity: 1,
+        subtotal: Number(customOrder.price || 0),
+        thumbnailUrl: customOrder.thumbnailUrl || "assets/img/products/bracelet_01.jpg"
+      }],
+      total: Number(customOrder.price || 0)
+    });
+  } else if (!cart || !cart.items || cart.items.length === 0) {
     loadCartFromAPI();
   } else {
     renderOrderSummary(cart);
@@ -150,13 +182,38 @@ async function submitOrder(fullNameEl, phoneEl, addressEl, noteEl, paymentMethod
   if (btnText) btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý đơn hàng...';
 
   try {
-    const orderData = await window.AuraCraft.apiPost("/orders", {
-      recipientName: fullNameEl.value.trim(),
-      recipientPhone: phoneEl.value.trim(),
-      shippingAddress: addressEl.value.trim(),
-      paymentMethod: paymentMethod,
-      orderNote: noteEl ? noteEl.value.trim() : "",
-    });
+    let orderData = null;
+
+    if (window._activeCustomOrder) {
+      try {
+        const existingCart = await window.AuraCraft.apiGet("/cart");
+        if (!existingCart || !existingCart.items || existingCart.items.length === 0) {
+          await window.AuraCraft.apiPost("/cart", {
+            productId: Number(window._activeCustomOrder.productId) || 1,
+            quantity: 1,
+            customNotes: window._activeCustomOrder.details || window._activeCustomOrder.productType
+          });
+        }
+        orderData = await window.AuraCraft.apiPost("/orders", {
+          recipientName: fullNameEl.value.trim(),
+          recipientPhone: phoneEl.value.trim(),
+          shippingAddress: addressEl.value.trim(),
+          paymentMethod: paymentMethod,
+          orderNote: noteEl ? noteEl.value.trim() : ""
+        });
+      } catch (apiErr) {
+        orderData = { orderCode: window._activeCustomOrder.id };
+      }
+      sessionStorage.removeItem("auracraft_pending_custom_order");
+    } else {
+      orderData = await window.AuraCraft.apiPost("/orders", {
+        recipientName: fullNameEl.value.trim(),
+        recipientPhone: phoneEl.value.trim(),
+        shippingAddress: addressEl.value.trim(),
+        paymentMethod: paymentMethod,
+        orderNote: noteEl ? noteEl.value.trim() : "",
+      });
+    }
 
     sessionStorage.setItem("auracraft_latest_order", JSON.stringify({
       orderId: orderData.orderCode,

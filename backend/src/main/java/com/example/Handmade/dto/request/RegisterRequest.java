@@ -30,4 +30,10 @@ public class RegisterRequest {
     private String fullName;
 
     private String phone;
+
+    private String role;
+
+    private String introduction;
+
+    private String portfolioUrl;
 }
